@@ -1,0 +1,109 @@
+/* Номонд Google Fonts-оос Roboto татдаг; интернэтгүй ажиллахын тулд системийн фонт ашиглав */
+:root {
+    --c1: #2bac73;   /* ногоон */
+    --c2: #ff914d;   /* улбар шар */
+    --c3: #8a5a2b;   /* хүрэн */
+    --c4: #1e7a52;   /* бараан ногоон */
+    --c7: #f5f1e8;   /* цайвар шаргал */
+    --c8: #333;      /* бараан */
+    --c9: #fff;
+    --c21: #e9e2d0;
+    --max-width: 1100px;   /* агуулгын хамгийн их өргөн */
+}
+* {margin: 0; padding: 0; box-sizing: border-box;}
+body {
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    line-height: 1.5;
+    background: var(--c7);
+    color: var(--c8);
+}
+.savlagaa {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+/* ---------- Navbar ---------- */
+#undsen-tses {
+    background: var(--c8);
+    color: var(--c9);
+    border-bottom: 4px solid var(--c1);
+}
+/* Лого+гарчиг зүүн талд, цэс баруун талд: 2 баганатай grid */
+#undsen-tses .savlagaa {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    grid-gap: 1rem;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+}
+/* Лого ба гарчиг: дахин 2 баганатай grid */
+#undsen-tses .savlagaa > div {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    grid-gap: 0.75rem;
+}
+#undsen-tses .logo {width: 48px; height: 48px;}
+#undsen-tses h1 {font-size: 1.4rem;}
+.ungu-bichig {color: var(--c2);}
+/* Цэсний холбоосууд хэвтээ эгнэнэ */
+#undsen-tses ul {
+    list-style: none;
+    display: grid;
+    grid-auto-flow: column;
+    grid-gap: 0.5rem;
+}
+#undsen-tses ul a {
+    display: block;
+    color: var(--c9);
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    transition: background 0.3s ease-in;
+}
+#undsen-tses ul a:hover,
+#undsen-tses ul a.odoo {background: var(--c1);}
+
+/* ---------- Гүйцээсэн хэсгүүд ---------- */
+#tanilts {
+    background: linear-gradient(to right, var(--c4), var(--c1));
+    color: var(--c9);
+    text-align: center;
+    padding: 3rem 0;
+}
+#tanilts h2 {font-size: 2.2rem;}
+#aguulga {
+    display: grid;
+    grid-template-columns: 2fr 1fr;   /* үндсэн хэсэг 2, хажуу 1 */
+    grid-gap: 1.5rem;
+    margin-top: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+#aguulga section,
+#aguulga aside {background: var(--c9); padding: 1.5rem;}
+#aguulga aside {border-top: 4px solid var(--c2); overflow-wrap: anywhere;}
+#uulder {
+    display: grid;
+    /* Картууд багтах хэмжээгээрээ автоматаар мөрлөнө */
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    grid-gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+.kart {
+    background: var(--c9);
+    border-left: 5px solid var(--c3);
+    padding: 1rem;
+}
+.kart p {color: var(--c3);}
+#hul {
+    background: var(--c8);
+    color: var(--c9);
+    text-align: center;
+    padding: 1rem;
+}
+/* Нарийн дэлгэцэд нэг багана */
+@media(max-width: 600px) {
+    #undsen-tses .savlagaa,
+    #aguulga {grid-template-columns: 1fr;}
+}

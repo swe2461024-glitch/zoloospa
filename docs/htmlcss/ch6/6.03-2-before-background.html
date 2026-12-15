@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6.3 ::before &mdash; дэвсгэр зураг</title>
+    <style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: #333;
+        color: #fff;
+        margin: 0;
+    }
+    header {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        height: 100vh;
+        padding: 0 2rem;
+    }
+    /* Дэвсгэрийг тусдаа хуурамч элементэд тавьснаар зөвхөн дэвсгэр л бүдгэрнэ */
+    header::before {
+        content: '';
+        /* Зургийн оронд градиентаар тал нутаг, нар зурав */
+        background:
+            radial-gradient(circle at 75% 30%, #fff3c4 0 50px, transparent 52px),
+            radial-gradient(ellipse at 20% 62%, #2bac73 0 30%, transparent 30.5%),
+            radial-gradient(ellipse at 80% 66%, #1e7a52 0 35%, transparent 35.5%),
+            linear-gradient(to bottom, #ff914d 0%, #f5f1e8 55%, #8a5a2b 55%, #2bac73 100%)
+            no-repeat center center/cover;
+        opacity: 0.4;          /* текст биш, зөвхөн дэвсгэр бүдэг */
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;           /* текстийн ард */
+    }
+    h1 {font-size: 3rem; margin: 0 0 1rem;}
+    p {max-width: 640px; font-size: 1.2rem;}
+    </style>
+</head>
+<body>
+    <header>
+        <h1>&#x1F40E; Монгол адуу</h1>
+        <p>Монгол адуу бол нүүдэлчдийн амьдрал, соёлын салшгүй хэсэг юм. Уудам тал нутагт сүргээрээ бэлчиж, Наадмын үеэр хурдан морьд уралддаг.</p>
+    </header>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Монгол адуу - display: block</title>
+    <style>
+        body {
+            background: #f5f1e8;
+        }
+        img {
+            /* inline байсан img-г block болгоно: зураг бүр шинэ мөрөнд гарна */
+            display: block;
+            /* block элементэд margin: auto өгвөл хэвтээ тэнхлэгт голлоно */
+            margin: auto;
+        }
+    </style>
+</head>
+<body>
+    <!-- img бол угаасаа inline төрлийн элемент -->
+    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='130' viewBox='0 0 220 130'><rect width='220' height='130' rx='12' fill='%232bac73'/><circle cx='180' cy='30' r='14' fill='%23f5f1e8'/><path d='M0 100 Q60 70 110 95 T220 85 V118 Q220 130 208 130 H12 Q0 130 0 118 Z' fill='%238a5a2b'/><text x='110' y='78' font-size='48' text-anchor='middle'>&%23x1F40E;</text></svg>" alt="Ногоон талд яваа морь">
+    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='130' viewBox='0 0 220 130'><rect width='220' height='130' rx='12' fill='%23ff914d'/><circle cx='180' cy='30' r='14' fill='%23f5f1e8'/><path d='M0 100 Q60 70 110 95 T220 85 V118 Q220 130 208 130 H12 Q0 130 0 118 Z' fill='%238a5a2b'/><text x='110' y='78' font-size='48' text-anchor='middle'>&%23x1F40E;</text></svg>" alt="Үдшийн талд яваа морь">
+</body>
+</html>

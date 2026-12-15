@@ -1,0 +1,11 @@
+/* 4.01-1-media-query.html файлын <link media="screen and (max-width: 768px)"> -ээр
+   зөвхөн жижиг дэлгэцэд ачаалагдана */
+body {
+    /* Жижиг дэлгэцэд захын зайг багасгана */
+    padding: 60px 20px;
+}
+h1 {
+    font-size: 1.5rem;
+    border: 2px dashed #f5f1e8;
+    padding: 20px;
+}

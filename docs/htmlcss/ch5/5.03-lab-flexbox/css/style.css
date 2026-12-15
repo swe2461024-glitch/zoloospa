@@ -1,0 +1,265 @@
+/* Номд Google Fonts-оос Roboto @import хийдэг; энд офлайн ажиллуулахын тулд системийн фонт ашиглав */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+body {
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    line-height: 1.8rem;
+    color: #333;
+}
+a {
+    text-decoration: none;
+}
+p {
+    margin: 0.75rem 0;
+}
+section {
+    /* Наалддаг цэсний ард хэсгийн эхлэл далдлагдахаас сэргийлнэ */
+    scroll-margin-top: 60px;
+}
+
+/* Туслах (utility) классууд */
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 0 2rem;
+    overflow: hidden;
+}
+.txt-center {
+    text-align: center;
+}
+.txt-color {
+    color: #ff914d;
+}
+.txt-large {
+    font-size: 4rem;
+    margin-bottom: 0.75rem;
+    line-height: 1.1;
+}
+.txt-medium {
+    font-size: 2rem;
+    margin-bottom: 0.75rem;
+    line-height: 1.1;
+}
+.lead {
+    font-size: 1.3rem;
+    margin-bottom: 2rem;
+}
+.btn {
+    display: inline-block;
+    color: #fff;
+    background: #2bac73;
+    padding: 0.5rem 2rem;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    cursor: pointer;
+}
+.btn:hover {
+    background: #1f8a5b;
+}
+.btn-dark {
+    background: #333;
+    color: #fff;
+}
+.btn-dark:hover {
+    background: #8a5a2b;
+}
+.bg-light {
+    background: #f5f1e8;
+    color: #333;
+}
+.bg-dark {
+    background: #333;
+    color: #fff;
+}
+.bg-color {
+    background: #2bac73;
+    color: #fff;
+}
+.py-1 { padding: 1.5rem 0; }
+.py-2 { padding: 2rem 0; }
+.py-3 { padding: 3rem 0; }
+
+.p-1 { padding: 1.5rem; }
+.p-2 { padding: 2rem; }
+.p-3 { padding: 3rem; }
+
+.list {
+    margin: 0.5rem;
+    list-style: none;
+}
+.list li {
+    padding: 0.5rem 0;
+    border-bottom: #666 dotted 1px;
+}
+
+/* 5.3.1 Үндсэн цэс */
+#navbar {
+    /* Лого, цэс хоёрыг нэг мөрөнд */
+    display: flex;
+    /* Гүйлгэхэд дээд талд наалдана */
+    position: sticky;
+    top: 0;
+    background: #333;
+    color: #fff;
+    /* Лого зүүн, цэс баруун захад */
+    justify-content: space-between;
+    z-index: 1;
+    padding: 1rem;
+}
+#navbar .logo {
+    font-size: 1.5rem;
+}
+#navbar ul {
+    display: flex;
+    /* Холбоосуудыг босоо чиглэлд голлуулна */
+    align-items: center;
+    list-style: none;
+}
+#navbar ul li a {
+    color: #fff;
+    padding: 0.75rem;
+    margin: 0 0.25rem;
+}
+#navbar ul li a:hover {
+    color: #ff914d;
+}
+
+/* 5.3.2 Showcase */
+#showcase {
+    background: #333 url(../img/steppe.svg) no-repeat center center/cover;
+    /* Дэлгэцийн бүтэн өндөр */
+    height: 100vh;
+    color: #fff;
+    /* Доорх overlay-г энэ хэсэгт л хязгаарлана */
+    position: relative;
+}
+#showcase .showcase-content {
+    display: flex;
+    /* Гарчиг, текст, товчийг босоо цувуулна */
+    flex-direction: column;
+    text-align: center;
+    /* Босоо болон хэвтээ чиглэлд яг голлуулна */
+    justify-content: center;
+    align-items: center;
+    padding: 0 2rem;
+    /* Overlay — зургийг бараан болгож текстийг тод харагдуулна */
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.55);
+}
+
+/* 5.3.3 Үүлдэр, омог (Product) */
+#product .items {
+    display: flex;
+    padding: 1rem;
+}
+#product .items .item {
+    /* Гурван омог тэнцүү өргөнтэй */
+    flex: 1;
+    text-align: center;
+    padding: 1rem;
+}
+#product .items .item .icon {
+    display: inline-block;
+    font-size: 1.8rem;
+    line-height: 1;
+    background: #2bac73;
+    padding: 1rem;
+    /* Дугуй дэвсгэр */
+    border-radius: 50%;
+    margin-bottom: 1rem;
+}
+#product .items .item h3 {
+    color: #8a5a2b;
+}
+
+/* 5.3.4 Танилцуулга (About) */
+#about {
+    display: flex;
+}
+#about > div {
+    /* Зураг, текст хоёр тал талыг эзэлнэ */
+    flex: 1;
+}
+#about .about-img {
+    background: url(../img/herd.svg) no-repeat center center/cover;
+}
+/* Өв соёл (Members) */
+#members .items {
+    display: flex;
+}
+#members .items div {
+    flex: 1;
+    text-align: center;
+    font-weight: bold;
+    color: #8a5a2b;
+}
+#members .items img {
+    display: block;
+    margin: auto;
+    width: 35%;
+    max-width: 160px;
+}
+
+/* 5.3.5 Холбоо барих (Contact) */
+#contact {
+    display: flex;
+}
+#contact .map,
+#contact .contact-form {
+    flex: 1;
+}
+#contact .contact-form .form-group {
+    margin: 0.75rem;
+}
+#contact .contact-form label {
+    display: block;
+}
+#contact .contact-form input,
+#contact .contact-form textarea {
+    width: 100%;
+    padding: 0.5rem;
+    border: none;
+    font-family: inherit;
+    font-size: 1rem;
+}
+#contact .contact-form textarea {
+    height: 6rem;
+}
+#contact .contact-form input[type="submit"] {
+    width: auto;
+    padding: 0.5rem 2rem;
+    margin-left: 0.75rem;
+}
+/* Газрын зургийг CSS gradient-ээр дүрслэв (Google Maps-ийн оронд) */
+#contact .map {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background:
+        linear-gradient(115deg, transparent 46%, #fff 46%, #fff 49%, transparent 49%),
+        linear-gradient(20deg, transparent 58%, #fff 58%, #fff 60%, transparent 60%),
+        repeating-linear-gradient(0deg, rgba(138, 90, 43, 0.12) 0 2px, transparent 2px 60px),
+        repeating-linear-gradient(90deg, rgba(138, 90, 43, 0.12) 0 2px, transparent 2px 60px),
+        #f5f1e8;
+}
+#contact .map .pin {
+    background: #fff;
+    border: 2px solid #ff914d;
+    border-radius: 8px;
+    padding: 1rem 1.5rem;
+    text-align: center;
+}
+#contact .map .pin span {
+    display: block;
+    font-size: 2rem;
+}
+
+/* 5.3.6 Хөл хэсэг нь .bg-dark .txt-center .py-1 туслах классуудаар загварчлагдана */

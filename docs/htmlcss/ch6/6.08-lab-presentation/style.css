@@ -1,0 +1,91 @@
+/* Хуудас бүрийн өнгө ба анимэйшний хурд */
+:root {
+    --h1u: #2bac73;
+    --h2u: #ff914d;
+    --h3u: #8a5a2b;
+    --h4u: #1e7a52;
+    --hurd: 1s;
+}
+html {
+    height: 100%;
+    overflow: hidden;
+}
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.4;
+    color: #fff;
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    /* гүйлгэх зурвасыг нууна: зөвхөн товчоор шилжинэ */
+    overflow: hidden;
+    /* цонхны хэмжээ өөрчлөгдсөн ч хуудас яг дэлгэцэндээ таарч зогсоно */
+    scroll-snap-type: y mandatory;
+}
+/* Хуудаснуудын өнгө */
+#hs-1 {background: var(--h1u);}
+#hs-2 {background: var(--h2u);}
+#hs-3 {background: var(--h3u);}
+#hs-4 {background: var(--h4u);}
+
+/* Хуудас бүр дэлгэц дүүрэн, агуулга нь голлоно */
+.hs {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 4rem;
+    box-sizing: border-box; /* padding-ийг 100vh дотор багтаана */
+    scroll-snap-align: start;
+}
+.hs h1 {
+    font-size: 4rem;
+    line-height: 1.2;
+    margin: 1rem;
+}
+.hs p {
+    font-size: 1.3rem;
+}
+.tovch {
+    display: inline-block;
+    padding: 1rem 2rem;
+    background: #f5f1e8;
+    color: #333;
+    text-decoration: none;
+    border: none;
+    margin-top: 1rem;
+    font-size: 1.1rem;
+    transition: all 0.3s ease-in; /* өнгө зөөлөн солигдоно */
+}
+/* Хулгана очиход ба "дараагийн" товч: бараан */
+.tovch:hover,
+.tovch-d {
+    background: #333;
+    color: #fff;
+}
+.tovch-d:hover {
+    background: #f5f1e8;
+    color: #333;
+}
+/* Текстийн анимэйшн: гарчиг дээрээс бууна */
+#hs-1 h1 {
+    transform: translateY(-900px);
+    animation: garchig var(--hurd) forwards ease-in;
+}
+@keyframes garchig {
+    to {
+        transform: translateY(0px);
+    }
+}
+/* Текст зүүн талаас, 1 секунд хүлээгээд орж ирнэ */
+#hs-1 p {
+    transform: translateX(-1800px);
+    animation: bichvert var(--hurd) forwards ease-in 1s;
+}
+@keyframes bichvert {
+    to {
+        transform: translateX(0px);
+    }
+}

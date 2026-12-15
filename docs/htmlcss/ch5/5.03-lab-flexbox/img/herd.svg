@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
+<rect width="800" height="600" fill="#f5f1e8"/>
+<circle cx="650" cy="110" r="50" fill="#ff914d"/>
+<path d="M0 300 L150 200 L300 290 L460 190 L620 280 L800 210 L800 600 L0 600Z" fill="#8a5a2b" opacity=".5"/>
+<path d="M0 340 Q200 270 400 340 T800 320 L800 600 L0 600Z" fill="#2bac73"/>
+<path d="M0 470 Q250 420 500 480 T800 460 L800 600 L0 600Z" fill="#1f8a5b"/>
+<text x="150" y="430" font-size="110">&#x1F40E;</text>
+<text x="400" y="400" font-size="80">&#x1F40E;</text>
+<text x="560" y="470" font-size="130">&#x1F40E;</text>
+<text x="310" y="520" font-size="90">&#x1F40E;</text>
+</svg>

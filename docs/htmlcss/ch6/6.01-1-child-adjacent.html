@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6.1 Шууд хүүхэд ба зэргэлдээ сонгогч</title>
+    <style>
+        body {font-family: "Segoe UI", Tahoma, Arial, sans-serif; background: #f5f1e8; color: #333; margin: 0; padding: 2rem; line-height: 1.5;}
+        .tavan-nas {border: 2px solid #8a5a2b; padding: 1rem; margin-bottom: 1rem;}
+        p {padding: 0.4rem 0.6rem;}
+        /* Шууд хүүхэд: .tavan-nas дотор ШУУД байгаа p */
+        .tavan-nas > p {background: #ff914d;}
+        /* Шууд дараах: .tavan-nas-ийн яг ард байгаа p */
+        .tavan-nas + p {background: #2bac73; color: #fff;}
+    </style>
+</head>
+<body>
+    <div class="tavan-nas">
+        <p>Монгол адууг насаар нь ялгаж нэрлэдэг.</p>
+        <ul>
+            <li>Унага</li>
+            <li><p>Даага (жагсаалт доторх p &mdash; шууд хүүхэд биш)</p></li>
+            <li>Шүдлэн</li>
+        </ul>
+        <p>Дараа нь хязаалан, соёолон, их нас гэж үргэлжилнэ.</p>
+    </div>
+    <p>Энэ догол мөр div-ийн яг ард байрлана.</p>
+</body>
+</html>

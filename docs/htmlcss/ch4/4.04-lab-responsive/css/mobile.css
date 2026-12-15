@@ -1,0 +1,57 @@
+/* Энэ файл зөвхөн 768px хүртэлх дэлгэцэд ачаалагдана
+   (<link media="screen and (max-width:768px)">) */
+
+/* Navbar — float-ыг цуцалж лого, цэсийг босоо цувуулна */
+#navbar .logo {
+    float: none;
+    text-align: center;
+}
+#navbar ul,
+#navbar ul li {
+    float: none;
+}
+#navbar ul li a {
+    padding: 5px;
+    border-bottom: 1px dotted #444;
+}
+
+/* Showcase — гарчгийг жижиг дэлгэцэд багтаана */
+#showcase .showcase-content {
+    padding-top: 110px;
+}
+#showcase .showcase-content h1 {
+    font-size: 42px;
+}
+
+/* Тахийн мэдээлэл — зургийг нууж, текстийг бүтэн өргөнтэй болгоно */
+#takhi-info {
+    height: auto;
+}
+#takhi-info .info-img {
+    display: none;
+}
+#takhi-info .info-txt {
+    float: none;
+    width: 100%;
+}
+
+/* Онцлог — хайрцгууд нэг баганаар цувна */
+.box {
+    float: none;
+    width: 100%;
+}
+
+/* Танилцуулга — хоёр багана нэг болно */
+#about-info .info-left,
+#about-info .info-right {
+    float: none;
+    width: 100%;
+}
+#about-info .info-left h1 {
+    text-align: center;
+}
+
+/* Холбоо барих — хайрцгуудыг тасархай зураасаар тусгаарлана */
+#contact-info .box {
+    border-bottom: 1px dotted #444;
+}

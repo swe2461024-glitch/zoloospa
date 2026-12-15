@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6.6 CSS анимэйшн</title>
+    <style>
+        body {font-family: "Segoe UI", Tahoma, Arial, sans-serif; background: #f5f1e8; color: #333; margin: 0; padding: 1rem 2rem;}
+        .mori {
+            background: #2bac73;
+            width: 100px;
+            height: 100px;
+            position: relative;
+            font-size: 3rem;
+            line-height: 100px;
+            text-align: center;
+            /* Тус тусад нь бичвэл:
+            animation-name: davhih;               нэр
+            animation-duration: 2s;               үргэлжлэх хугацаа
+            animation-iteration-count: infinite;  тасралтгүй давтах
+            animation-iteration-count: 2;         2 удаа давтах
+            animation-fill-mode: forwards;        төгсгөлийн төлөвт үлдэх
+            animation-delay: 2s;                  хүлээх хугацаа
+            animation-direction: alternate-reverse;
+            animation-timing-function: ease-in-out; */
+            /* Товч бичлэг: нэр, хугацаа, төгсгөлд үлдэх, хүлээлт, хурдны муруй */
+            animation: davhih 2s forwards 1s ease-in;
+        }
+        @keyframes davhih {
+            from { top: 0;}
+            to { width: 300px; background: #8a5a2b; top: 300px; }
+        }
+    </style>
+</head>
+<body>
+    <h2>Морь доош давхиж, өргөсөж, өнгөө солино</h2>
+    <div class="mori">&#x1F40E;</div>
+</body>
+</html>

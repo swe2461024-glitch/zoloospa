@@ -1,0 +1,126 @@
+/* ---------- Цэсний боодол ---------- */
+.tses-boodol {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1;
+}
+/* Үл үзэгдэх checkbox: гамбургерын дээр байрлаж даралтыг барина */
+.tses-boodol .solih {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    cursor: pointer;
+    width: 50px;
+    height: 50px;
+    opacity: 0;
+}
+.tses-boodol .gamburger {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    width: 60px;
+    height: 60px;
+    padding: 1rem;
+    background: var(--u1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+/* Гамбургерын дунд зураас */
+.tses-boodol .gamburger > div {
+    position: relative;
+    flex: none;
+    width: 100%;
+    height: 2px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.4s ease;
+}
+/* Дээд, доод зураас: ::before, ::after */
+.tses-boodol .gamburger > div::before,
+.tses-boodol .gamburger > div::after {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    top: -10px;
+    width: 100%;
+    height: 2px;
+    background: inherit;
+}
+.tses-boodol .gamburger > div::after {
+    top: 10px;
+}
+
+/* ---------- Товчны анимэйшн ---------- */
+/* Сонгогдсон үед дунд зураас эргэнэ */
+.tses-boodol .solih:checked + .gamburger > div {transform: rotate(135deg);}
+/* Дээд, доод зураас голдоо ирж X болно */
+.tses-boodol .solih:checked + .gamburger > div::before,
+.tses-boodol .solih:checked + .gamburger > div::after {
+    top: 0;
+    transform: rotate(90deg);
+}
+/* Нээлттэй үед хулгана очиход X дахин эргэнэ */
+.tses-boodol .solih:checked:hover + .gamburger > div {transform: rotate(225deg);}
+
+/* ---------- Цэсний давхарга ---------- */
+/* Сонгогдсон үед цэс харагдана */
+.tses-boodol .solih:checked ~ .tses {
+    visibility: visible;
+}
+/* Дугуй дэвсгэр бүтэн хэмжээндээ тэлнэ */
+.tses-boodol .solih:checked ~ .tses > div {
+    transform: scale(1);
+    transition-duration: var(--ts-hurd);
+}
+/* Холбоосууд бага зэрэг хүлээгээд тодорно */
+.tses-boodol .solih:checked ~ .tses > div > div {
+    opacity: 1;
+    transition: opacity 0.4s ease 0.4s;
+}
+.tses-boodol .tses {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    visibility: hidden;   /* анхандаа нуугдсан */
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.tses-boodol .tses > div {
+    background: var(--u3);
+    border-radius: 50%;
+    width: 300vw;
+    height: 300vw;
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    transform: scale(0);   /* анхандаа цэг шиг жижиг */
+    transition: all 0.4s ease;
+}
+.tses-boodol .tses > div > div {
+    text-align: center;
+    max-width: 90vw;
+    max-height: 100vh;
+    opacity: 0;            /* анхандаа тунгалаг */
+    transition: opacity 0.4s ease;
+}
+.tses-boodol .tses > div > div > ul > li {
+    list-style: none;
+    font-size: 1.5rem;
+    padding: 1rem;
+}
+.tses-boodol .tses > div > div > ul > li > a {
+    color: #fff;
+    text-decoration: none;
+}
+.tses-boodol .tses > div > div > ul > li > a:hover {color: var(--u2);}

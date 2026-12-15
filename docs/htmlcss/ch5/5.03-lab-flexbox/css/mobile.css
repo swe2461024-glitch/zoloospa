@@ -1,0 +1,52 @@
+/* Зөвхөн 768px хүртэлх дэлгэцэд ачаалагдана */
+
+/* Үүлдэр, омог — гурван омог дээрээс доош цувна */
+#product .items {
+    display: block;
+    padding: 1rem;
+}
+#product .items .item {
+    /* Мөр дотроо дүрс, текст хоёр зэрэгцэнэ */
+    display: flex;
+    text-align: left;
+}
+#product .items .item .icon {
+    margin-right: 1.3rem;
+    align-self: center;
+    margin-bottom: 0;
+}
+
+/* Гар утас: 500px хүртэл */
+@media (max-width: 500px) {
+    #navbar {
+        /* Лого дээр, цэс доор */
+        flex-direction: column;
+        align-items: center;
+    }
+    #navbar .logo {
+        margin-bottom: 0.5rem;
+        text-align: center;
+    }
+    #navbar ul li a {
+        padding: 0.4rem;
+        margin: 0;
+        font-size: 0.9rem;
+    }
+    section {
+        /* Цэс хоёр мөр болж өндөрссөн тул зайг нэмнэ */
+        scroll-margin-top: 100px;
+    }
+    .txt-large {
+        font-size: 2.8rem;
+    }
+    #about {
+        display: block;
+    }
+    /* Зураг, газрын зургийг нууж зай хэмнэнэ */
+    #about .about-img {
+        display: none;
+    }
+    #contact .map {
+        display: none;
+    }
+}

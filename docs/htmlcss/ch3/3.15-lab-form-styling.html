@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="mn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3.15 LAB: Form styling | Морь бүртгүүлэх</title>
+    <style>
+      /* Reset: бүх элементийн зай, хэмжээ тооцох аргыг нэг болгоно */
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+        background-color: #8a5a2b; /* хүрэн дэвсгэр */
+        color: #fff;
+        line-height: 1.8;
+      }
+
+      a {
+        text-decoration: none; /* холбоосын доогуур зураасыг арилгана */
+      }
+
+      /* Гол сав: голлуулж, хамгийн их өргөнийг хязгаарлана */
+      #sav {
+        margin: 50px auto;
+        max-width: 420px;
+        padding: 20px;
+      }
+
+      /* Формын цагаан хайрцаг */
+      .form-huree {
+        background: #f5f1e8;
+        padding: 15px 25px;
+        color: #333;
+        border-top: 6px solid #ff914d;
+      }
+
+      .form-huree h1,
+      .form-huree p {
+        text-align: center;
+      }
+
+      .form-huree h1 {
+        color: #8a5a2b;
+      }
+
+      /* Талбар бүрийн хоорондох зай */
+      .form-huree .talbar {
+        margin-top: 15px;
+      }
+
+      /* label-ийг block болгосноор input доод мөрөнд бууна */
+      .form-huree .talbar label {
+        display: block;
+      }
+
+      .form-huree .talbar input,
+      .form-huree .talbar select {
+        width: 100%; /* хайрцгийн өргөнийг бүтэн эзэлнэ */
+        padding: 10px;
+        border: #ddd 1px solid;
+        border-radius: 5px;
+        background: #fff;
+        font-size: 15px;
+      }
+
+      /* Идэвхтэй талбарыг ногоон хүрээгээр тодруулна */
+      .form-huree .talbar input:focus,
+      .form-huree .talbar select:focus {
+        outline: none;
+        border-color: #2bac73;
+      }
+
+      .form-huree button {
+        width: 100%;
+        display: block;
+        background-color: #2bac73; /* ногоон товч */
+        padding: 10px;
+        margin-top: 20px;
+        color: #fff;
+        border: none;
+        font-size: 16px;
+        cursor: pointer; /* хулгана очиход гар болно */
+      }
+
+      /* Хулгана очиход товчны өнгө солигдоно */
+      .form-huree button:hover {
+        background-color: #ff914d;
+      }
+
+      .form-huree .dood-text {
+        font-size: 13px;
+        margin-top: 20px;
+      }
+
+      .form-huree .dood-text a {
+        color: #2bac73;
+      }
+
+      footer {
+        text-align: center;
+        margin-top: 10px;
+      }
+
+      footer a {
+        color: #ff914d;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="sav">
+      <div class="form-huree">
+        <h1>&#x1F40E; Морь бүртгүүлэх</h1>
+        <p>Наадмын уралдаанд морио бүртгүүлнэ үү</p>
+        <form action="#">
+          <div class="talbar">
+            <label for="ezen">Уяачийн нэр</label>
+            <input type="text" name="ezen" id="ezen" />
+          </div>
+          <div class="talbar">
+            <label for="mori">Морины нэр</label>
+            <input type="text" name="mori" id="mori" />
+          </div>
+          <div class="talbar">
+            <label for="zus">Морины зүс</label>
+            <input type="text" name="zus" id="zus" placeholder="зээрд, хээр, хар, хул, саарал" />
+          </div>
+          <div class="talbar">
+            <label for="nas">Насны ангилал</label>
+            <select name="nas" id="nas">
+              <option>Даага</option>
+              <option>Шүдлэн</option>
+              <option>Хязаалан</option>
+              <option>Соёолон</option>
+              <option>Их нас</option>
+            </select>
+          </div>
+          <div class="talbar">
+            <label for="email">Цахим хаяг</label>
+            <input type="email" name="email" id="email" />
+          </div>
+          <div class="talbar">
+            <label for="password">Нууц үгээ бичнэ үү</label>
+            <input type="password" name="password" id="password" />
+          </div>
+          <button type="submit" class="btn">Бүртгүүлэх</button>
+          <p class="dood-text">
+            Бүртгүүлэх товчлуурыг дарснаар та
+            <a href="#">Уралдааны дүрэм</a>-ийг зөвшөөрсөн болно.
+          </p>
+        </form>
+      </div>
+      <footer>
+        <p>Өмнө бүртгүүлсэн бол <a href="#">Нэвтрэх</a></p>
+      </footer>
+    </div>
+  </body>
+</html>

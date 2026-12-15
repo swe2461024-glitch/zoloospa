@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7.1 Grid багана</title>
+    <style>
+        body {font-family: "Segoe UI", Tahoma, Arial, sans-serif; background: #f5f1e8; color: #333; margin: 0; padding: 1.5rem; line-height: 1.5;}
+        .tor {
+            display: grid;
+            /* grid-template-columns: 200px auto 200px;   тогтмол, уян, тогтмол */
+            /* grid-template-columns: repeat(3,auto);     ижил 3 багана */
+            /* 3 багана: дунд нь хажуугийнхаас 2 дахин өргөн */
+            grid-template-columns: 1fr 2fr 1fr;
+            grid-gap: 1rem;   /* нүд хоорондын зай */
+        }
+        .nud {
+            padding: 3rem;
+            border: #8a5a2b 1px solid;
+            background: #fff;
+            font-size: 1.3rem;
+            font-weight: bold;
+            text-align: center;
+        }
+        .nud:nth-child(2) {background: #2bac73; color: #fff;}
+    </style>
+</head>
+<body>
+    <div class="tor">
+        <div class="nud">Галшар</div>
+        <div class="nud">Дархад</div>
+        <div class="nud">Мянгад</div>
+        <div class="nud">Дарьганга</div>
+        <div class="nud">Тэс</div>
+    </div>
+</body>
+</html>

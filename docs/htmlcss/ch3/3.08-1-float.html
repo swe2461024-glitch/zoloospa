@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Монгол адуу - Float</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        /* float-ийн нөлөөг зогсооно */
+        .tseverle {
+            clear: both;
+        }
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.4em;
+        }
+        .aguulga {
+            max-width: 760px;
+            margin: 30px auto;
+        }
+        .suudal {
+            background: #f5f1e8;
+            border: 1px solid #8a5a2b;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+        .suudal h3 {
+            color: #2bac73;
+        }
+        .suudal p {
+            text-align: center;
+        }
+        #suudal-2 {
+            /* зүүн тал руу шахаж байрлуулна */
+            float: left;
+            width: 68%;
+        }
+        #suudal-3 {
+            /* баруун тал руу шахаж байрлуулна */
+            float: right;
+            width: 30%;
+            background: #ffe3d0;
+        }
+    </style>
+</head>
+<body>
+    <div class="aguulga">
+        <div id="suudal-1" class="suudal">
+            <h3>Галшар адуу</h3>
+            <p>Галшар омгийн адуу Хэнтий аймгийн нутагт үржсэн, хурдан удмаараа алдартай.</p>
+        </div>
+        <div id="suudal-2" class="suudal">
+            <h3>Дархад адуу</h3>
+            <p>Дархад омгийн адуу Хөвсгөл аймгийн уулархаг нутагт дассан.</p>
+        </div>
+        <div id="suudal-3" class="suudal">
+            <h3>Мянгад адуу</h3>
+            <p>Мянгад омгийн адуу Ховд аймгийн нутагт үржсэн.</p>
+        </div>
+        <!-- float-ийг цэвэрлэснээр дараагийн хайрцаг доор нь зөв байрлана -->
+        <div class="tseverle"></div>
+        <div id="suudal-4" class="suudal">
+            <h3>Дарьганга адуу</h3>
+            <p>Дарьганга омгийн адуу Сүхбаатар аймгийн тал нутагт үржсэн.</p>
+        </div>
+    </div>
+</body>
+</html>

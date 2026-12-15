@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <radialGradient id="r" cx="0.5" cy="0.4" r="0.7">
+      <stop offset="0" stop-color="#ffd9b0"/><stop offset="1" stop-color="#ff914d"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#r)"/>
+  <path d="M0 290 Q200 230 400 290 V400 H0Z" fill="#2bac73"/>
+  <text x="200" y="270" font-size="190" text-anchor="middle">&#x1F40E;</text>
+</svg>

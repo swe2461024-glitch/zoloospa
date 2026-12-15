@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6.2 nth-child сонгогч</title>
+    <style>
+        body {font-family: "Segoe UI", Tahoma, Arial, sans-serif; background: #f5f1e8; color: #333; margin: 0; padding: 2rem; line-height: 1.5;}
+        li {font-size: 1.2rem; font-weight: bold; padding: 0.15rem 0;}
+        /* Эхний мөр */
+        li:first-child {color: #8a5a2b;}
+        /* Сүүлийн мөр */
+        li:last-child {color: #1f6fb2;}
+        /* Яг 3 дахь мөр */
+        li:nth-child(3) {color: #ff914d;}
+        /* 6-аас эхлээд 3 алгасаад: 6, 9, ... */
+        li:nth-child(3n+6) {color: #2bac73;}
+    </style>
+</head>
+<body>
+    <h2>&#x1F40E; Адууны зүс</h2>
+    <ol>
+        <li>Зээрд</li>
+        <li>Хээр</li>
+        <li>Хар</li>
+        <li>Хул</li>
+        <li>Саарал</li>
+        <li>Шарга</li>
+        <li>Бор</li>
+        <li>Цавьдар</li>
+        <li>Буурал</li>
+        <li>Алаг</li>
+    </ol>
+</body>
+</html>

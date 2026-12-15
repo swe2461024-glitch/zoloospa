@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7.3 Grid нүд нэгтгэх</title>
+    <style>
+        body {font-family: "Segoe UI", Tahoma, Arial, sans-serif; background: #f5f1e8; color: #333; margin: 0; padding: 1.5rem; line-height: 1.5;}
+        .tor {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+        }
+        .nud:first-child {
+            /* Шугамаар тоолж нэгтгэх */
+            /* grid-column-start: 1;
+            grid-column-end: 3;
+            grid-row-start: 1;
+            grid-row-end: 3; */
+
+            /* Нүдээр тоолж нэгтгэх: 1-р шугамаас 2 нүд */
+            grid-column: 1 / span 2;
+            grid-row: 1 / span 2;
+            background: #2bac73;
+            color: #fff;
+        }
+
+        .nud:nth-child(5){
+            /* 2-р баганаас 2 нүд, 4-р мөрөөс 2 нүд */
+            grid-column: 2 / span 2;
+            grid-row: 4 / span 2;
+            background: #ff914d;
+        }
+
+        .nud {
+            padding: 2rem;
+            border: #8a5a2b 1px solid;
+            background: #fff;
+            font-size: 1.3rem;
+            font-weight: bold;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="tor">
+        <div class="nud">&#x1F40E; Адуу</div>
+        <div class="nud">Унага</div>
+        <div class="nud">Даага</div>
+        <div class="nud">Шүдлэн</div>
+        <div class="nud">Наадам</div>
+        <div class="nud">Хязаалан</div>
+        <div class="nud">Соёолон</div>
+        <div class="nud">Их нас</div>
+        <div class="nud">Тахь</div>
+    </div>
+</body>
+</html>

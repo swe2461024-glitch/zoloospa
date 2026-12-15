@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Монгол адуу | Танилцуулга</title>
+</head>
+<body>
+    <!-- Хуудас 1 -->
+    <section id="hs-1" class="hs">
+        <h1>&#x1F40E; Монгол адуу | Хуудас 1</h1>
+        <p>Монгол адуу бол нүүдэлчдийн амьдрал, соёлын салшгүй хэсэг юм. Энэ танилцуулгаар адууны нас, зүс, үүлдрийн тухай товч өгүүлнэ.</p>
+        <div>
+            <a href="#hs-2" class="tovch tovch-d">Дараагийн хуудас <span class="sum">&#x25BC;</span></a>
+        </div>
+    </section>
+    <!-- Хуудас 2 -->
+    <section id="hs-2" class="hs">
+        <h1>Нас | Хуудас 2</h1>
+        <p>Адууг насаар нь унага, даага, шүдлэн, хязаалан, соёолон, их нас гэж нэрлэдэг. Наадмын хурдан морьд ч энэ насны ангиллаар уралддаг.</p>
+        <div>
+            <a href="#hs-1" class="tovch">Өмнөх хуудас <span class="sum">&#x25B2;</span></a>
+            <a href="#hs-3" class="tovch tovch-d">Дараагийн хуудас <span class="sum">&#x25BC;</span></a>
+        </div>
+    </section>
+    <!-- Хуудас 3 -->
+    <section id="hs-3" class="hs">
+        <h1>Зүс ба үүлдэр | Хуудас 3</h1>
+        <p>Зээрд, хээр, хар, хул, саарал, шарга зэрэг олон зүс байдаг. Галшар, Дархад, Мянгад, Дарьганга, Тэсийн адуу гэх мэт нутгийн омгууд бий.</p>
+        <div>
+            <a href="#hs-2" class="tovch">Өмнөх хуудас <span class="sum">&#x25B2;</span></a>
+            <a href="#hs-4" class="tovch tovch-d">Дараагийн хуудас <span class="sum">&#x25BC;</span></a>
+        </div>
+    </section>
+    <!-- Хуудас 4 -->
+    <section id="hs-4" class="hs">
+        <h1>Холбоо барих | Хуудас 4</h1>
+        <p>Хөгжүүлэгч: Г.Золбаяр<br>И-мэйл: swe2461024@muls.edu.mn</p>
+        <div>
+            <a href="#hs-3" class="tovch">Өмнөх хуудас <span class="sum">&#x25B2;</span></a>
+        </div>
+    </section>
+
+    <script>
+        // Зөөлөн гүйлгэх (номын jQuery кодыг интернэтгүй ажиллахаар цэвэр JavaScript-ээр бичив)
+        document.querySelectorAll('.tovch').forEach(function (tovch) {
+            tovch.addEventListener('click', function (event) {
+                if (this.hash !== '') {
+                    event.preventDefault();
+                    const hash = this.hash;
+                    document.querySelector(hash).scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

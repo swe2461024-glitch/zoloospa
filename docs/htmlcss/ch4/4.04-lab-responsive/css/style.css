@@ -1,0 +1,231 @@
+/* Reset — бүх элементийн анхны зайг тэглэнэ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+/* Үндсэн загвар */
+html, body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.7em;
+    color: #333;
+}
+a {
+    color: #333;
+    text-decoration: none;
+}
+h1, h2, h3 {
+    padding-bottom: 20px;
+}
+p {
+    margin: 10px 0;
+}
+/* Туслах (utility) классууд */
+.container {
+    margin: auto;
+    max-width: 1100px;
+    /* Дотор талын float-уудыг багтаана */
+    overflow: auto;
+    padding: 0 20px;
+}
+.txt-color {
+    color: #ff914d;
+}
+.txt-20 {
+    font-size: 20px;
+}
+.btn {
+    display: inline-block;
+    font-size: 18px;
+    color: #fff;
+    background: #2bac73;
+    padding: 13px 20px;
+    border: none;
+    cursor: pointer;
+}
+.btn:hover {
+    background: #ff914d;
+    color: #333;
+}
+.btn-light {
+    background: #f5f1e8;
+    color: #333;
+}
+.bg-dark {
+    background: #333;
+    color: #fff;
+}
+.bg-light {
+    background: #f5f1e8;
+    color: #333;
+}
+.bg-primary {
+    background: #2bac73;
+    color: #fff;
+}
+.clr {
+    /* float-ыг цэвэрлэнэ */
+    clear: both;
+}
+.py-10 { padding: 10px 0; }
+.py-20 { padding: 20px 0; }
+.py-30 { padding: 30px 0; }
+
+/* Navbar — үндсэн цэс */
+#navbar {
+    background: #333;
+    overflow: auto;
+}
+#navbar a {
+    color: #fff;
+}
+#navbar .logo {
+    /* Лого зүүн талд */
+    float: left;
+    padding-top: 20px;
+}
+#navbar ul {
+    list-style: none;
+    /* Цэс баруун талд */
+    float: right;
+}
+#navbar ul li {
+    float: left;
+}
+#navbar ul li a {
+    display: block;
+    padding: 20px;
+    text-align: center;
+}
+#navbar ul li a:hover,
+#navbar ul li a.current {
+    background: #444;
+    color: #ff914d;
+}
+/* Showcase — нүүр зураг (зургийн оронд SVG тал нутаг) */
+#showcase {
+    background: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
+                url(../img/steppe.svg) no-repeat center center/cover;
+    height: 600px;
+}
+#showcase .showcase-content {
+    color: #fff;
+    text-align: center;
+    padding-top: 170px;
+}
+#showcase .showcase-content h1 {
+    font-size: 60px;
+    line-height: 1.2em;
+}
+#showcase .showcase-content p {
+    padding-bottom: 20px;
+    line-height: 1.7em;
+}
+/* Тахийн мэдээлэл — зураг, текст хоёр тал талыг эзэлнэ */
+#takhi-info {
+    height: 450px;
+}
+#takhi-info .info-img {
+    float: left;
+    width: 50%;
+    background: url(../img/herd.svg) no-repeat center center/cover;
+    min-height: 100%;
+}
+#takhi-info .info-txt {
+    float: right;
+    width: 50%;
+    height: 100%;
+    text-align: center;
+    padding: 50px 30px;
+    overflow: hidden;
+}
+#takhi-info .info-txt p {
+    padding-bottom: 30px;
+}
+/* Онцлог — гурван хайрцаг зэрэгцэнэ */
+.box {
+    float: left;
+    width: 33.3%;
+    padding: 50px;
+    text-align: center;
+}
+.box .icon {
+    display: block;
+    font-size: 48px;
+    line-height: 1.2;
+    margin-bottom: 10px;
+}
+#main-footer {
+    text-align: center;
+    background: #444;
+    color: #fff;
+    padding: 20px;
+}
+/* Танилцуулга — зүүн текст, баруун зураг */
+#about-info .info-left {
+    float: left;
+    width: 50%;
+    min-height: 100%;
+}
+#about-info .info-left h1 {
+    line-height: 1.3em;
+}
+#about-info .info-right {
+    float: right;
+    width: 50%;
+    min-height: 100%;
+}
+#about-info .info-right img {
+    display: block;
+    margin: auto;
+    width: 70%;
+    /* Дөрвөлжин зургийг дугуй болгоно */
+    border-radius: 50%;
+}
+/* Өв соёл — дэвсгэр зураг дээр хагас тунгалаг картууд */
+#uv-soyol {
+    height: 100%;
+    background: url(../img/steppe.svg) no-repeat center center/cover;
+    padding-top: 40px;
+}
+#uv-soyol h2 {
+    text-align: center;
+}
+#uv-soyol .soyol {
+    padding: 20px;
+    margin-bottom: 40px;
+    border-radius: 5px;
+    opacity: 0.9;
+    /* Дотор талын float зургийг багтаана */
+    overflow: auto;
+}
+#uv-soyol .soyol img {
+    float: left;
+    width: 100px;
+    margin-right: 20px;
+    border-radius: 50%;
+}
+/* Холбоо барих маягт */
+#contact-form .form-group {
+    margin-bottom: 20px;
+}
+#contact-form label {
+    display: block;
+    margin-bottom: 5px;
+}
+#contact-form input,
+#contact-form textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    font-family: inherit;
+    font-size: 16px;
+}
+#contact-form textarea {
+    height: 200px;
+}
+#contact-form input:focus,
+#contact-form textarea:focus {
+    outline: none;
+    border-color: #2bac73;
+}

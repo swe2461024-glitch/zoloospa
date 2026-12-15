@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Монгол адуу - position: static</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f5f1e8;
+        }
+
+        .mori {
+            width: 50px;
+            height: 50px;
+            font-size: 34px;
+            text-align: center;
+            line-height: 50px;
+        }
+        #mori-1 {
+            /* Өгөгдмөл утга нь static. top, left өгсөн ч байрлал өөрчлөгдөхгүй */
+            position: static;
+            top: 50px;
+            left: 100px;
+            background: #ff914d;
+        }
+    </style>
+</head>
+<body>
+    <p>Морь уяан дээрээ: static үед top, left үйлчлэхгүй.</p>
+    <div id="mori-1" class="mori">&#x1F40E;</div>
+</body>
+</html>

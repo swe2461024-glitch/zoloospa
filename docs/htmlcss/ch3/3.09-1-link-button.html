@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Монгол адуу - Холбоос ба товч</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f5f1e8;
+            margin: 30px;
+        }
+        a {
+            color: #8a5a2b;
+            /* доогуур зураасыг арилгана */
+            text-decoration: none;
+        }
+
+        /* Курсор дээр нь очих үед */
+        a:hover {
+            color: #ff914d;
+        }
+
+        /* Өмнө нь товшсон холбоос (номонд коммент болгосон) */
+        /* a:visited {
+            color: #5c3b1a;
+        } */
+
+        /* Яг товшиж байх агшинд */
+        a:active {
+            color: #2bac73;
+        }
+
+        /* a болон button хоёуланд нь ижил харагдац өгөх анги */
+        .tovch {
+            display: inline-block;
+            background: #2bac73;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .tovch:hover {
+            background: #ff914d;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <p><a href="#">Адууны зүсний тухай унших</a> (энгийн холбоос)</p>
+    <br>
+    <a href="#" class="tovch">Адуу үзэх</a>
+    <br><br>
+    <button class="tovch">Адуу үзэх</button>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7.5 Grid талбай</title>
+    <style>
+        body {font-family: "Segoe UI", Tahoma, Arial, sans-serif; background: #f5f1e8; color: #333; margin: 0; padding: 1.5rem; line-height: 1.5;}
+        .savlagaa {
+            display: grid;
+            /* Хуудасны бүдүүвчийг нэрээр "зурна" */
+            grid-template-areas:
+                'tolgoi tolgoi tolgoi'
+                'aguulga aguulga hajuu'
+                'nas zus uulder'
+                'hul hul hul';
+            grid-gap: 1rem;
+        }
+        /* Элемент бүрийг нэртэй талбайд оноох */
+        .tolgoi {grid-area: tolgoi; text-align: center;}
+        .aguulga {grid-area: aguulga;}
+        .hajuu {grid-area: hajuu;}
+        .nas {grid-area: nas;}
+        .zus {grid-area: zus;}
+        .uulder {grid-area: uulder;}
+        .hul {grid-area: hul; text-align: center;}
+
+        /* Нарийн дэлгэцэд бүгд нэг баганад */
+        @media(max-width: 500px) {
+                .savlagaa {
+                grid-template-areas:
+                    'tolgoi'
+                    'aguulga'
+                    'hajuu'
+                    'nas'
+                    'zus'
+                    'uulder'
+                    'hul';
+            }
+        }
+
+        .tolgoi, .aguulga, .hajuu, .nas, .zus, .uulder, .hul {
+            border: #8a5a2b 1px solid;
+            background: #fff;
+            padding: 0.5rem 1rem;
+        }
+        .tolgoi {background: #2bac73; color: #fff;}
+        .hul {background: #333; color: #fff;}
+        ul {padding-left: 1.2rem;}
+    </style>
+</head>
+<body>
+    <div class="savlagaa">
+        <header class="tolgoi"><h1>&#x1F40E; Монгол адуу</h1></header>
+        <section class="aguulga">
+            <h3>Тавтай морил</h3>
+            <p>Монгол адуу бол нүүдэлчдийн амьдрал, соёлын салшгүй хэсэг юм. Наадмын үеэр хурдан морьд уралдаж, зуны улиралд гүүний сүүгээр айраг исгэдэг.</p>
+        </section>
+        <aside class="hajuu">
+            <h3>Холбоо барих</h3>
+            <ul>
+                <li>Г.Золбаяр</li>
+                <li>ХААИС</li>
+                <li>swe2461024@muls.edu.mn</li>
+            </ul>
+        </aside>
+        <div class="nas">
+            <h3>Нас</h3>
+            <p>Унага, даага, шүдлэн, хязаалан, соёолон, их нас гэж насаар нь нэрлэдэг.</p>
+        </div>
+        <div class="zus">
+            <h3>Зүс</h3>
+            <p>Зээрд, хээр, хар, хул, саарал, шарга зэрэг олон зүс байдаг.</p>
+        </div>
+        <div class="uulder">
+            <h3>Үүлдэр</h3>
+            <p>Галшар, Дархад, Мянгад, Дарьганга, Тэсийн адуу гэх мэт нутгийн омгууд бий.</p>
+        </div>
+        <footer class="hul"><p>Г.Золбаяр &middot; Монгол адуу</p></footer>
+    </div>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6.5 CSS хувьсагч</title>
+    <style>
+        /* Бүх хуудсанд хүчинтэй хувьсагчид */
+        :root {
+            --devsger: #8a5a2b;
+            --bichig: #f5f1e8;
+        }
+        body {font-family: "Segoe UI", Tahoma, Arial, sans-serif; background: #f5f1e8; margin: 0; padding: 1rem; line-height: 1.5;}
+        .savlagaa {display: flex;}
+        .kart {
+            background-color: var(--devsger);   /* хувьсагчийг var()-аар уншина */
+            color: var(--bichig);
+            padding: 1rem;
+            margin: 1rem;
+            /* Зөвхөн .kart дотор хүчинтэй хувьсагчид */
+            --nariin: 1;
+            --urgun: 2
+        }
+        .kart-1 {flex: var(--urgun);}
+        .kart-2 {flex: var(--nariin);}
+    </style>
+</head>
+<body>
+    <div class="savlagaa">
+        <div class="kart kart-1">
+            <h1>Адууны нас</h1>
+            <p>Унага, даага, шүдлэн, хязаалан, соёолон, их нас гэж насаар нь нэрлэдэг.</p>
+        </div>
+        <div class="kart kart-2">
+            <h1>Тахь</h1>
+            <p>Тахь бол зэрлэг адуу юм.</p>
+        </div>
+    </div>
+</body>
+</html>

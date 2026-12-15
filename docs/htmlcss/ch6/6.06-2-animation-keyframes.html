@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6.6 CSS анимэйшн &mdash; хувиар заасан алхмууд</title>
+    <style>
+        body {font-family: "Segoe UI", Tahoma, Arial, sans-serif; background: #f5f1e8; color: #333; margin: 0; padding: 1rem 2rem;}
+        .mori {
+            background: #ff914d;
+            width: 100px;
+            height: 100px;
+            top: 0;
+            left: 0;
+            position: relative;
+            font-size: 3rem;
+            line-height: 100px;
+            text-align: center;
+            animation: toiroh 5s forwards ease-in-out;
+        }
+        /* Хашааг тойрч гараандаа буцаж ирнэ */
+        @keyframes toiroh {
+            25% { top: 0; left: 300px;}        /* баруун тийш */
+            50% { top: 300px; left: 300px;}    /* доош */
+            75% { top: 300px; left: 0;}        /* зүүн тийш */
+            100% { top: 0; left: 0;}           /* буцаж дээш */
+        }
+    </style>
+</head>
+<body>
+    <h2>Морь хашааг нэг тойрно</h2>
+    <div class="mori">&#x1F40E;</div>
+</body>
+</html>

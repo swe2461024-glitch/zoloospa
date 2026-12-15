@@ -1,4 +1,4 @@
-import { getImagesByFoodCode } from "../services/imageService.js";
+import { getImagesByCode } from "../services/imageService.js";
 
 let slideshowImages = [];
 let currentIndex = 0;
@@ -52,9 +52,7 @@ export function bindImageModalEvents() {
   document.addEventListener("click", (event) => {
     const openBtn = event.target.closest(".open-image-btn");
     if (openBtn) {
-      const foodCode = openBtn.dataset.foodcode;
-      const foodName = openBtn.dataset.foodname;
-      showImages(foodCode, foodName);
+      showImages(openBtn.dataset.code, openBtn.dataset.name);
       return;
     }
 
@@ -90,16 +88,6 @@ export function bindImageModalEvents() {
   });
 
   // Зургийг zoom хийгээд зөөж шилжих
-  document.addEventListener("mousedown", (event) => {
-    const imageEl = event.target.closest("#slideshowImage");
-    if (!imageEl || zoomLevel <= 1) return;
-
-    isDragging = true;
-    startX = event.clientX - translateX;
-    startY = event.clientY - translateY;
-    imageEl.style.cursor = "grabbing";
-  });
-
   document.addEventListener("mousedown", (event) => {
     const imageEl = event.target.closest("#slideshowImage");
     if (!imageEl || zoomLevel <= 1) return;
@@ -169,11 +157,11 @@ document.addEventListener(
   { passive: false },
 );
 
-function showImages(foodCode, foodName) {
-  slideshowImages = getImagesByFoodCode(foodCode);
+function showImages(code, name) {
+  slideshowImages = getImagesByCode(code);
 
   if (!slideshowImages.length) {
-    alert("No images found for " + foodName);
+    alert("No images found for " + name);
     return;
   }
 
@@ -187,8 +175,8 @@ function showImages(foodCode, foodName) {
 
   imageEl.src = slideshowImages[currentIndex];
   resetImageZoom(imageEl);
-  imageEl.alt = foodName;
-  titleEl.textContent = foodName;
+  imageEl.alt = name;
+  titleEl.textContent = name;
   modalEl.classList.add("is-active");
 }
 

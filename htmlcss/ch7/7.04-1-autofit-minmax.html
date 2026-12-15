@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7.4 auto-fit, minmax</title>
+    <style>
+        body {font-family: "Segoe UI", Tahoma, Arial, sans-serif; background: #f5f1e8; color: #333; margin: 0; padding: 1.5rem; line-height: 1.5;}
+        .tor {
+            display: grid;
+            /* Багана бүр хамгийн багадаа 300px; багтах хэмжээгээр нь автоматаар мөрлөнө */
+            grid-template-columns: repeat(auto-fit, minmax(300px,1fr));
+        }
+        .nud {
+            padding: 3rem;
+            border: #8a5a2b 1px solid;
+            background: #fff;
+            font-size: 1.3rem;
+            font-weight: bold;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="tor">
+        <div class="nud">Зээрд</div>
+        <div class="nud">Хээр</div>
+        <div class="nud">Хар</div>
+        <div class="nud">Хул</div>
+        <div class="nud">Саарал</div>
+    </div>
+</body>
+</html>

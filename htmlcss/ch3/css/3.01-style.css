@@ -1,0 +1,11 @@
+/* Гадаад (external) CSS файл: 3.01-1-add-css.html хуудаснаас <link>-ээр холбогдоно */
+body {
+    background-color: #f5f1e8; /* цайвар шаргал дэвсгэр */
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 30px;
+}
+
+/* h3 гарчгийн өнгийг гадаад файлаас өгч байна */
+h3 {
+    color: #ff914d;
+}

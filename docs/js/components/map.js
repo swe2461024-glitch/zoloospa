@@ -1,5 +1,5 @@
-import { loadMapSvg, getFoodsByProvince } from "../services/mapService.js";
-import { openModal, renderModalFoodList } from "./infoModal.js";
+import { loadMapSvg, getHorsesByProvince } from "../services/mapService.js";
+import { openModal, renderModalHorseList } from "./infoModal.js";
 import { t } from "../i18n/i18n.js";
 // Газрын зургийн HTML хэсгийг дүрслэх
 export function renderMap() {
@@ -10,7 +10,7 @@ export function renderMap() {
   `;
 }
 // Газрын зургийг ачаалж, аймаг дээр click event холбоно.
-export async function bindMapEvents(nutritionData, lang = "en") {
+export async function bindMapEvents(horseData, lang = "en") {
   const svgContainer = document.getElementById("svg-container");
   if (!svgContainer) return;
   const svgData = await loadMapSvg();
@@ -23,22 +23,22 @@ export async function bindMapEvents(nutritionData, lang = "en") {
       if (!provinceNameEn) return;
       const provinceDisplayName =
         provinceTitleMap[provinceNameEn]?.[lang] || `${provinceNameMap[provinceNameEn]?.[lang]} ${t("modal.province")}`;
-      const matchedFoods = getFoodsByProvince(nutritionData, provinceNameEn);
-      if (matchedFoods.length > 0) {
-        const foods = matchedFoods.map((item) => ({
-          food_code: item.food_code,
-          food_name: typeof item.food_name === "object" ? item.food_name?.[lang] || item.food_name?.en : item.food_name,
+      const matchedHorses = getHorsesByProvince(horseData, provinceNameEn);
+      if (matchedHorses.length > 0) {
+        const horses = matchedHorses.map((item) => ({
+          code: item.code,
+          name: typeof item.name === "object" ? item.name?.[lang] || item.name?.en : item.name,
         }));
         openModal({
           title: provinceDisplayName,
-          content: renderModalFoodList(foods),
+          content: renderModalHorseList(horses),
         });
       } else {
         openModal({
           title: provinceDisplayName,
           content: `
             <p class="has-text-grey">
-              ${t("notification.noFoodData")}
+              ${t("notification.noHorseData")}
             </p>
           `,
         });
@@ -54,7 +54,6 @@ const provinceNameMap = {
   Umnugovi: { en: "Umnugovi", mn: "Өмнөговь" },
   Khuvsgul: { en: "Khuvsgul", mn: "Хөвсгөл" },
   Bulgan: { en: "Bulgan", mn: "Булган" },
-  Uvs: { en: "Uvs", mn: "Увс" },
   Selenge: { en: "Selenge", mn: "Сэлэнгэ" },
   "Darkhan-Uul": { en: "Darkhan-Uul", mn: "Дархан-Уул" },
   Khentii: { en: "Khentii", mn: "Хэнтий" },
@@ -68,6 +67,8 @@ const provinceNameMap = {
   Sukhbaatar: { en: "Sukhbaatar", mn: "Сүхбаатар" },
   Bayankhongor: { en: "Bayankhongor", mn: "Баянхонгор" },
   "Bayan-Ulgii": { en: "Bayan-Ulgii", mn: "Баян-Өлгий" },
+  Orkhon: { en: "Orkhon", mn: "Орхон" },
+  "Govi-Sumber": { en: "Govi-Sumber", mn: "Говьсүмбэр" },
 };
 const provinceTitleMap = {
   Ulaanbaatar: {

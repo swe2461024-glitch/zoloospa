@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6.7 CSS шилжилт</title>
+    <style>
+        body {font-family: "Segoe UI", Tahoma, Arial, sans-serif; background: #f5f1e8; color: #333; margin: 0; padding: 2rem; line-height: 1.5;}
+        .tamga {
+            background: #ff914d;
+            width: 100px;
+            height: 100px;
+            font-size: 3rem;
+            line-height: 100px;
+            text-align: center;
+            /* Тус тусад нь бичвэл:
+            transition-property: background;         аль шинж өөрчлөгдөх
+            transition-duration: 2s;                 хугацаа
+            transition-timing-function: ease-in-out; хурдны муруй
+            transition-delay: 3s;                    хүлээлт */
+            /* transition: background 2s ease-in-out; */
+            /* Бүх шинж 2 секундэд зөөлөн өөрчлөгдөнө */
+            transition: all 2s ease-in-out;
+        }
+        /* Хулгана дээр нь очиход */
+        .tamga:hover {
+            background: #2bac73;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body>
+    <h2>Хулганаа дөрвөлжин дээр аваачна уу</h2>
+    <div class="tamga">&#x1F40E;</div>
+</body>
+</html>

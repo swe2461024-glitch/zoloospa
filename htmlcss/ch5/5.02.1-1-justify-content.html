@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>justify-content</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f5f1e8;
+            color: #333;
+            margin: 0;
+            padding: 1.5rem;
+        }
+        h2 { color: #8a5a2b; margin: 0 0 0.3rem; }
+        .tailbar { margin: 0 0 1rem; }
+        #aduun-sureg {
+            display: flex;
+            background: #333;
+            /* Үндсэн (хэвтээ) тэнхлэгийн дагуу баруун тийш шахна */
+            justify-content: flex-end;
+            /* Бусад утга: flex-start center space-between space-around space-evenly */
+        }
+        .aduu {
+            background: #fff;
+            border: 2px solid #2bac73;
+            border-radius: 6px;
+            padding: 1rem;
+            text-align: center;
+            margin: 0.5rem;
+            /* Элемент бүрийн үндсэн өргөн */
+            flex-basis: 110px;
+        }
+        .aduu h3 { margin: 0; color: #8a5a2b; }
+    </style>
+</head>
+<body>
+    <h2>&#x1F40E; justify-content</h2>
+    <p class="tailbar">Гурван зүсний хайрцаг <code>justify-content: flex-end</code>-ээр баруун талд шахагдана.</p>
+    <div id="aduun-sureg">
+        <div class="aduu"><h3>Зээрд</h3></div>
+        <div class="aduu"><h3>Хээр</h3></div>
+        <div class="aduu"><h3>Хул</h3></div>
+    </div>
+</body>
+</html>

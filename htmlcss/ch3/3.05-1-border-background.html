@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Монгол адуу - Хүрээ ба дэвсгэр</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f5f1e8;
+        }
+        #hashaa-1 {
+            background-color: #2bac73;
+            /* зузаан, хэв маяг, өнгө */
+            border: 3px solid #ff914d;
+            /* булангуудыг дугуйлна */
+            border-radius: 10px;
+        }
+        #hashaa-2 {
+            background: #8a5a2b;
+            color: #fff;
+            /* зөвхөн дээд талын хүрээ */
+            border-top: #ff914d solid 3px;
+            /* зөвхөн зүүн дээд буланг дугуйлна */
+            border-top-left-radius: 10px;
+        }
+        #hashaa-3 {
+            /* зураг давтахгүй, голлуулж, хайрцгийг бүрэн дүүргэнэ (cover) */
+            background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 300'><rect width='200' height='300' fill='%232bac73'/><rect width='200' height='150' fill='%238a5a2b'/><circle cx='150' cy='128' r='22' fill='%23ff914d'/><path d='M0 170 Q50 110 100 160 T200 140 V300 H0 Z' fill='%231f8257'/><path d='M0 220 Q60 180 120 215 T200 200 V300 H0 Z' fill='%23176343'/></svg>") no-repeat center center/cover;
+            height: 300px;
+            width: 200px;
+            color: #fff;
+        }
+        #hashaa-4 {
+            background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='400' viewBox='0 -240 160 400'><path d='M40 20 C10 60 20 130 60 140 L66 122 C44 112 40 70 58 34 Z M120 20 C150 60 140 130 100 140 L94 122 C116 112 120 70 102 34 Z M60 140 Q80 150 100 140 L94 122 Q80 128 66 122 Z' fill='%23ff914d' fill-opacity='0.35'/></svg>") no-repeat center center;
+            /* scroll хийхэд дэвсгэр зураг хөдлөхгүй */
+            background-attachment: fixed;
+        }
+        h3, p {
+            margin: 0;
+            padding: 8px 12px;
+        }
+    </style>
+</head>
+<body>
+    <div id="hashaa-1">
+        <h3>Унага</h3>
+        <p>Тухайн жилдээ төрсөн адууг унага гэнэ. Унага эхээ дагаж бэлчинэ.</p>
+    </div>
+    <div id="hashaa-2">
+        <h3>Даага</h3>
+        <p>Унаганы дараагийн насыг даага гэж нэрлэдэг. Наадмаар дааганы уралдаан болдог.</p>
+    </div>
+    <div id="hashaa-3">
+        <h3>Тал нутаг</h3>
+        <p>Адуун сүрэг уул, талын бэлчээрт чөлөөтэй бэлчинэ.</p>
+    </div>
+    <div id="hashaa-4">
+        <h3>Адууны насны нэрс</h3>
+        <p>Монголчууд адууг насаар нь унага, даага, шүдлэн, хязаалан, соёолон, их нас гэж нэрлэдэг. Унага бол хамгийн бага нас, их нас бол бие гүйцсэн адуу юм.</p>
+        <p>Адууны зүсийг зээрд, хээр, хар, хул, саарал, шарга гэх мэтээр ялгадаг. Малчид зүс, нас хоёрыг хамтад нь хэлж адуугаа нэрлэдэг.</p>
+        <p>Нутгийн омгийн адуунд Галшар (Хэнтий), Дархад (Хөвсгөл), Мянгад (Ховд), Дарьганга (Сүхбаатар), Тэс (Завхан) зэрэг багтана. Тахь бол зэрлэг адуу юм.</p>
+        <p>Адуу бол таван хошуу малын нэг. Морь унах, уях, уралдуулах нь монгол ахуйн салшгүй хэсэг билээ.</p>
+        <p>Хуудсыг доош гүйлгэхэд энэ хэсгийн дэвсгэр дэх тахын зураг байрандаа үлдэнэ.</p>
+    </div>
+</body>
+</html>

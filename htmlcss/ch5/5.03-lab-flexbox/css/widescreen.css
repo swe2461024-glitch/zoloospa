@@ -1,0 +1,13 @@
+/* Зөвхөн 1100px-ээс өргөн дэлгэцэд ачаалагдана */
+
+/* Үүлдэр, омог — дүрс зүүн талд, текст баруун талд зэрэгцэнэ */
+#product .items .item {
+    display: flex;
+    text-align: left;
+}
+#product .items .item .icon {
+    margin-right: 1.3rem;
+    /* Дүрсийг босоо чиглэлд голлуулна */
+    align-self: center;
+    margin-bottom: 0;
+}

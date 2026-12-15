@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Монгол адуу - Visibility</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f5f1e8;
+            margin: 30px;
+        }
+        .egnee {
+            margin-bottom: 25px;
+        }
+        .mori {
+            display: inline-block;
+            width: 110px;
+            padding: 12px 0;
+            text-align: center;
+            color: #fff;
+            background: #2bac73;
+            border-radius: 5px;
+        }
+        /* харагдана (өгөгдмөл утга) */
+        .haragdana {
+            visibility: visible;
+        }
+        /* харагдахгүй боловч эзэлсэн зай нь хэвээр үлдэнэ */
+        .nuugdsan {
+            visibility: hidden;
+        }
+        /* харагдахгүй, зайгаа ч эзлэхгүй */
+        .baihgui {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <h3>visibility: visible</h3>
+    <div class="egnee">
+        <span class="mori">Зээрд</span>
+        <span class="mori haragdana">Хээр</span>
+        <span class="mori">Хар</span>
+    </div>
+
+    <h3>visibility: hidden - Хээр нуугдсан, зай нь үлдсэн</h3>
+    <div class="egnee">
+        <span class="mori">Зээрд</span>
+        <span class="mori nuugdsan">Хээр</span>
+        <span class="mori">Хар</span>
+    </div>
+
+    <h3>display: none - Хээр байхгүй, зай нь хаагдсан</h3>
+    <div class="egnee">
+        <span class="mori">Зээрд</span>
+        <span class="mori baihgui">Хээр</span>
+        <span class="mori">Хар</span>
+    </div>
+</body>
+</html>

@@ -6,10 +6,10 @@ export async function loadMapSvg() {
   }
   return await response.text();
 }
-// Аймгийн нэрээр food data шүүх
-export function getFoodsByProvince(nutritionData, provinceNameEn) {
-  if (!Array.isArray(nutritionData)) return [];
-  return nutritionData.filter((item) => {
+// Аймгийн нэрээр адууны өгөгдлийг шүүх
+export function getHorsesByProvince(horseData, provinceNameEn) {
+  if (!Array.isArray(horseData)) return [];
+  return horseData.filter((item) => {
     const province = typeof item.province === "object" ? item.province?.en : item.province;
     return province === provinceNameEn;
   });

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vh ба Vw нэгж — Наадам</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f5f1e8;
+        }
+        header {
+            background: #333;
+            color: #fff;
+            /* Цонхны өндрийн яг тал хувийг эзэлнэ */
+            height: 50vh;
+            padding: 5vh 5vw;
+        }
+        header h1 {
+            /* Цонхны өргөнийг дагаж томорч жижгэрнэ */
+            font-size: 6vw;
+            color: #ff914d;
+        }
+        header p {
+            /* Цонхны өргөний 60%-иас хэтрэхгүй */
+            width: 60vw;
+            margin: 2vh 0;
+            line-height: 1.6;
+        }
+        .btn {
+            display: inline-block;
+            background: #2bac73;
+            color: #fff;
+            padding: 10px 24px;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+        .tailbar {
+            padding: 5vh 5vw;
+            color: #8a5a2b;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>&#x1F40E; Наадмын хурдан морь</h1>
+        <p>Наадмаар хурдан морьдыг насаар нь ангилан уралдуулдаг. Энэ хар хэсэг цонхны өндөр хэд байхаас үл хамааран үргэлж 50vh буюу тал хувийг эзэлнэ.</p>
+        <a href="#" class="btn">Дэлгэрэнгүй</a>
+    </header>
+    <p class="tailbar">Цонхны хэмжээг өөрчлөхөд дээрх хэсгийн өндөр (vh) болон гарчгийн хэмжээ (vw) дагаж өөрчлөгдөнө.</p>
+</body>
+</html>

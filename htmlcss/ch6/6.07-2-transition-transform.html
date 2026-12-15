@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6.7 CSS шилжилт &mdash; transform</title>
+    <style>
+        body {
+            background: #f5f1e8;
+            margin: 0;
+            /* Хуудасны яг голд байрлуулна */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+        .tamga {
+            background: #8a5a2b;
+            width: 100px;
+            height: 100px;
+            font-size: 3rem;
+            line-height: 100px;
+            text-align: center;
+            transition: all 1s ease-in-out;
+        }
+        .tamga:hover {
+            /* transform: rotate(25deg);   эргүүлэх
+            transform: skew(25deg);        хазайлгах */
+            transform: scale(2);        /* 2 дахин томруулах */
+        }
+    </style>
+</head>
+<body>
+    <div class="tamga" title="Хулганаа дээр нь аваачна уу">&#x1F40E;</div>
+</body>
+</html>

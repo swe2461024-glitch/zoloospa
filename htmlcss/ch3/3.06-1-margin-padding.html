@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Монгол адуу - Margin ба padding</title>
+    <style>
+        /* CSS reset: хөтчийн өгөгдмөл зайг тэглэнэ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box; /* padding нэмсэн ч хайрцгийн өргөн 600px хэвээр үлдэнэ */
+        }
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        .uya {
+            background: #f5f1e8;
+            border: 2px solid #8a5a2b;
+            width: 600px;
+            /* дөрвөн талд ижил padding */
+            padding: 60px;
+            /* тал тус бүрээр */
+            padding-top: 30px;
+            padding-right: 40px;
+            padding-bottom: 30px;
+            padding-left: 40px;
+            /* товч бичлэг: дээд, баруун, доод, зүүн */
+            padding: 10px 20px 10px 20px;
+            /* товч бичлэг: дээд-доод, зүүн-баруун (хамгийн сүүлд бичсэн нь хүчинтэй) */
+            padding: 10px 20px;
+            /* хайрцгийн гадна талын зай */
+            margin: 20px;
+        }
+        .uya h3 {
+            color: #2bac73;
+        }
+    </style>
+</head>
+<body>
+    <div class="uya">
+        <h3>Шүдлэн</h3>
+        <p>Дааганы дараагийн насыг шүдлэн гэнэ. Хүрээ ба текстийн хоорондох зай нь padding юм.</p>
+    </div>
+    <div class="uya">
+        <h3>Хязаалан</h3>
+        <p>Шүдлэнгийн дараагийн нас нь хязаалан. Хоёр хайрцгийн хоорондох зай нь margin юм.</p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,60 @@
+/* Номонд Google Fonts-оос Roboto татдаг; интернэтгүй ажиллахын тулд системийн фонт ашиглав */
+:root {
+    --u1: rgba(43,172,115,0.75);   /* ногоон, тунгалаг */
+    --u2: rgba(255,145,77,0.9);    /* улбар шар */
+    --u3: rgba(51,51,51,0.85);     /* бараан */
+    --ts-hurd: 0.75s;              /* цэс нээгдэх хурд */
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    line-height: 1.4;
+}
+.savlagaa {
+    max-width: 960px;
+    margin: auto;
+    overflow: hidden;
+    padding: 0 3rem;
+}
+#nuur {
+    background: var(--u1);   /* зургийн дээр тунгалаг ногоон давхарга */
+    color: #fff;
+    height: 100vh;
+    position: relative;
+}
+/* Дэвсгэр зургийг ::before-д тавьж, агуулгын ард оруулна */
+#nuur::before {
+    content: '';
+    background: url(../img/tal.svg) no-repeat center center/cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+#nuur .nuur-savlagaa {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    height: 100%;
+}
+#nuur h1 {font-size: 4rem;}
+#nuur p {font-size: 1.3rem;}
+.tovch {
+    display: inline-block;
+    border: none;
+    background: var(--u2);
+    color: #fff;
+    padding: 0.75rem 1.5rem;
+    margin-top: 1rem;
+    transition: opacity 1s ease-in-out;
+    text-decoration: none;
+}
+.tovch:hover {opacity: 0.4;}

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Query — дэлгэцийн хэмжээ ба адууны нас</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            color: white;
+            text-align: center;
+            padding: 100px;
+        }
+        /* Эхлээд бүх гарчгийг нууна, тохирох нь л media query-ээр гарч ирнэ */
+        h1 { display: none; }
+        h1 small { display: block; font-size: 1rem; font-weight: normal; margin-top: 10px; }
+
+        /* Гар утас: 500px хүртэл */
+        @media (max-width: 500px) {
+            body { background: #ff914d; }
+            #gar-utas h1 { display: block; }
+        }
+
+        /* Таблет: 501px – 768px */
+        @media (min-width: 501px) and (max-width: 768px) {
+            body { background: #8a5a2b; }
+            #tablet h1 { display: block; }
+        }
+
+        /* Энгийн дэлгэц: 769px – 1200px */
+        @media (min-width: 769px) and (max-width: 1200px) {
+            body { background: #2bac73; }
+            #engiin-delgets h1 { display: block; }
+        }
+
+        /* Өргөн дэлгэц: 1201px-ээс дээш */
+        @media (min-width: 1201px) {
+            body { background: #1f6f8b; }
+            #urgun-delgets h1 { display: block; }
+        }
+
+        /* Хэвтээ байрлал: цонхны өндөр 500px-ээс бага үед */
+        @media (max-height: 500px) {
+            body { background: #333; }
+            #hevtee h1 { display: block; }
+        }
+    </style>
+    <!-- Зөвхөн 768px хүртэлх дэлгэцэд ачаалагдах тусдаа CSS файл -->
+    <link rel="stylesheet" media="screen and (max-width: 768px)" href="./4.01-1-mobile.css">
+</head>
+<body>
+    <div id="urgun-delgets"><h1>&#x1F40E; Өргөн дэлгэц — Их нас <small>1201px-ээс дээш</small></h1></div>
+    <div id="engiin-delgets"><h1>&#x1F40E; Энгийн дэлгэц — Соёолон <small>769px – 1200px</small></h1></div>
+    <div id="tablet"><h1>&#x1F40E; Таблет — Шүдлэн <small>501px – 768px</small></h1></div>
+    <div id="gar-utas"><h1>&#x1F40E; Гар утас — Унага <small>500px хүртэл</small></h1></div>
+    <div id="hevtee"><h1>&#x1F40E; Хэвтээ байрлал <small>өндөр нь 500px хүртэл</small></h1></div>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Монгол адуу - display: inline-block</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        .kart {
+            /* inline шиг зэрэгцэнэ, block шиг өргөн, padding авна */
+            display: inline-block;
+            box-sizing: border-box;
+            width: 32%;
+            background: #f5f1e8;
+            padding: 20px;
+            margin-bottom: 15px;
+            /* текстийн урт өөр байсан ч дээд ирмэгээр тэгшилнэ */
+            vertical-align: top;
+            border-top: 4px solid #2bac73;
+        }
+        .kart h3 {
+            color: #8a5a2b;
+        }
+    </style>
+</head>
+<body>
+<div class="kart">
+    <h3>Соёолон</h3>
+    <p>Хязаалангийн дараагийн насыг соёолон гэнэ. Наадмын уралдааны нэг ангилал юм.</p>
+</div>
+<div class="kart">
+    <h3>Их нас</h3>
+    <p>Бие гүйцсэн адууг их нас гэж нэрлэдэг. Их насны морьд хамгийн хол зайд уралддаг.</p>
+</div>
+<div class="kart">
+    <h3>Тахь</h3>
+    <p>Тахь бол зэрлэг адуу юм. Гэрийн адуунаас ялгаатай нь байгальд чөлөөтэй амьдардаг.</p>
+</div>
+</body>
+</html>

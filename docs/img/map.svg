@@ -67,50 +67,40 @@
     <circle class="51.602524707370634|118.29868935093286" cx="909.1" cy="46" id="2">
     </circle>
   </g>
-  <g id="label_points">
-    <use href="#map-pin" class="Dornod" id="MN061" transform="translate(820.5 165.5) scale(1)"></use>
-    <text x="790.5" y="195.5" font-size="12" fill="white" text-anchor="middle" font-family="Times New Roman">Dornod</text>  
-    <use href="#map-pin" class="Khovd" id="MN043-main" transform="translate(163.9 237) scale(1)"></use>  
-    <use href="#map-pin" class="KhovdBulgan" id="MN043-south" transform="translate(153.9 287) scale(1)"></use>
+  <!-- Зүү (pin): horses.json-д адуу бүртгэгдсэн аймгууд. Шошго (text): аймгийн нэр, JS-ээр орчуулагдана. -->
+  <g id="label_points" pointer-events="none">
+    <use href="#map-pin" class="Khentii" transform="translate(688.3 208.4) scale(1)"></use>
+    <use href="#map-pin" class="Zavkhan" transform="translate(284 180) scale(1)"></use>
+    <use href="#map-pin" class="Khuvsgul" transform="translate(390.8 121.5) scale(1)"></use>
+    <use href="#map-pin" class="Khovd" transform="translate(163.9 237) scale(1)"></use>
+    <use href="#map-pin" class="Dundgovi" transform="translate(560.9 290.8) scale(1)"></use>
+    <use href="#map-pin" class="Sukhbaatar" transform="translate(785 267) scale(1)"></use>
+    <use href="#map-pin" class="Dornod" transform="translate(820.5 165.5) scale(1)"></use>
+    <use href="#map-pin" class="Uvs" transform="translate(166 113.9) scale(1)"></use>
+    <use href="#map-pin" class="Arkhangai" transform="translate(428.2 190.6) scale(1)"></use>
+    <use href="#map-pin" class="Tuv" transform="translate(553.6 222.4) scale(1)"></use>
+    <use href="#map-pin" class="Bayan-Ulgii" transform="translate(104 180) scale(1)"></use>
+    <use href="#map-pin" class="Umnugovi" transform="translate(511 373) scale(1)"></use>
+    <use href="#map-pin" class="Govi-Altai" transform="translate(273 307) scale(1)"></use>
+    <text x="790.5" y="195.5" font-size="12" fill="white" text-anchor="middle" font-family="Times New Roman">Dornod</text>
     <text x="185.9" y="257" font-size="12" fill="white" text-anchor="middle" font-family="Times New Roman">Khovd</text>
-    <use href="#map-pin" class="Dornogovi" id="MN063" transform="translate(673.4 328.4) scale(1)"></use>
     <text x="673.4" y="358.4" font-size="12" fill="white" text-anchor="middle" font-family="Times New Roman">Dornogovi</text>
-    <use href="#map-pin" class="Umnugovi" id="MN053-main" transform="translate(511 373) scale(1)"></use>
-    <use href="#map-pin" class="UmnugoviHoid" id="MN053-north" transform="translate(521 363) scale(1)"></use>
     <text x="511" y="403" font-size="12" fill="white" text-anchor="middle" font-family="Times New Roman">Umnugovi</text>
-    <use href="#map-pin" class="Khuvsgul" id="MN041-main" transform="translate(390.8 121.5) scale(1)"></use>
-    <use href="#map-pin" class="KhuvsgulHoidBaruun" id="MN041-nw" transform="translate(370.8 80.5) scale(1)"></use>
-    <use href="#map-pin" class="KhuvsgulHoidZuun" id="MN041-ne" transform="translate(350.8 70.5) scale(1)"></use>
-    <use href="#map-pin" class="KhuvsgulBaruun" id="MN041-west" transform="translate(350.8 131.5) scale(1)"></use>
-    <use href="#map-pin" class="KhuvsgulZuun" id="MN041-east" transform="translate(440.8 131.5) scale(1)"></use>
     <text x="399.8" y="101.5" font-size="12" fill="white" text-anchor="middle" font-family="Times New Roman">Khuvsgul</text>
-    <use href="#map-pin" class="Bulgan" id="MN067" transform="translate(482.7 155.5) scale(1)"></use>
-    <use href="#map-pin" class="BulganHoidBaruun" id="MN067" transform="translate(492.7 135.5) scale(1)"></use>
     <text x="482.7" y="185.5" font-size="12" fill="white" text-anchor="middle" font-family="Times New Roman">Bulgan</text>
-    <use href="#map-pin" class="Uvs" id="MN046" transform="translate(166 113.9) scale(1)"></use>
     <text x="186" y="143.9" font-size="12" fill="white" text-anchor="middle" font-family="Times New Roman">Uvs</text>
-    <use href="#map-pin" class="Selenge" id="MN049-main" transform="translate(541.7 112.6) scale(1)"></use>
-    <use href="#map-pin" class="SelengeZuun" id="MN049-east" transform="translate(608.7 132.6) scale(1)"></use>
-    <use href="#map-pin" class="SelengeUrd" id="MN049-south" transform="translate(578.7 170.6) scale(1)"></use>
     <text x="540.1" y="140.6" font-size="10" fill="white" text-anchor="middle" font-family="Times New Roman">Selenge</text>
-    <use href="#map-pin" class="Darkhan-Uul" id="MN037" transform="translate(565.9 128.6) scale(1)"></use>
     <text x="548.9" y="155.6" font-size="10" fill="white" text-anchor="middle" font-family="Times New Roman">Darkhan-Uul</text>
-    <use href="#map-pin" class="Khentii" id="MN039-main" transform="translate(688.3 208.4) scale(1)"></use>
-    <use href="#map-pin" class="KhentiiBinder" id="MN039-binder" transform="translate(688.3 168.4) scale(1)"></use>
     <text x="688.3" y="236.4" font-size="12" fill="white" text-anchor="middle" font-family="Times New Roman">Khentii</text>
-    <use href="#map-pin" class="Tuv" id="MN047" transform="translate(553.6 222.4) scale(1)"></use>
-    <use href="#map-pin" class="TuvBatsumber" id="MN047" transform="translate(553.6 180.4) scale(1)"></use>
     <text x="583.6" y="252.4" font-size="12" fill="white" text-anchor="middle" font-family="Times New Roman">Tuv</text>
-    <use href="#map-pin" class="Ulaanbaatar" id="MN1" transform="translate(588.7 190.6) scale(1)"></use>
     <text x="595.7" y="229.6" font-size="12" fill="white" text-anchor="middle" font-family="Times New Roman">Ulaanbaatar</text>
-    <use href="#map-pin" class="Arkhangai" id="MN073-main" transform="translate(428.2 190.6) scale(1)"></use>
-    <use href="#map-pin" class="ArkhangaiBaruun" id="MN073-west" transform="translate(408.2 198.6) scale(1)"></use>
-    <use href="#map-pin" class="ArkhangaiZuun" id="MN073-east" transform="translate(448.2 200.6) scale(1)"></use>
     <text x="428.2" y="230.6" font-size="12" fill="white" text-anchor="middle" font-family="Times New Roman">Arkhangai</text>
-    <use href="#map-pin" class="Dundgovi" id="MN059-main" transform="translate(560.9 290.8) scale(1)"></use>
-    <use href="#map-pin" class="DundgoviHoish" id="MN059-north" transform="translate(580.9 276.8) scale(1)"></use>
     <text x="570.9" y="320.8" font-size="12" fill="white" text-anchor="middle" font-family="Times New Roman">Dundgovi</text>
-    <use href="#map-pin" class="Uvurkhangai" id="MN055" transform="translate(474.4 268) scale(1)"></use>
-    <text x="470.4" y="293" font-size="12" fill="white" text-anchor="middle" font-family="Times New Roman">Uvurkhangai</text> 
+    <text x="470.4" y="293" font-size="12" fill="white" text-anchor="middle" font-family="Times New Roman">Uvurkhangai</text>
+    <text x="112" y="214" font-size="12" fill="white" text-anchor="middle" font-family="Times New Roman">Bayan-Ulgii</text>
+    <text x="785" y="295" font-size="12" fill="white" text-anchor="middle" font-family="Times New Roman">Sukhbaatar</text>
+    <text x="273" y="335" font-size="12" fill="white" text-anchor="middle" font-family="Times New Roman">Govi-Altai</text>
+    <text x="383" y="335" font-size="12" fill="white" text-anchor="middle" font-family="Times New Roman">Bayankhongor</text>
+    <text x="284" y="208" font-size="12" fill="white" text-anchor="middle" font-family="Times New Roman">Zavkhan</text>
   </g>
 </svg>

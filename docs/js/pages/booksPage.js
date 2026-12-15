@@ -8,7 +8,7 @@ import { t } from "../i18n/i18n.js";
 export async function renderBooksPage() {
   const app = document.getElementById("app");
   app.innerHTML = renderPageLayout({
-    content: renderNotification("Loading books..."),
+    content: renderNotification(t("notification.loadingData")),
   });
   try {
     const books = getBooks();
@@ -16,14 +16,15 @@ export async function renderBooksPage() {
       renderGridPageLayout({
         pageId: "books",
         pageTitle: t("books.title"),
+        columnClass: "column is-half-tablet is-one-third-desktop",
         items: books,
         renderItem: renderBookCard,
-        emptyContent: renderNotification("No books found.", "warning"),
+        emptyContent: renderNotification(t("notification.noMatchFound"), "warning"),
       }) + renderPdfModal();
     bindPdfModalEvents();
   } catch (error) {
     app.innerHTML = renderPageLayout({
-      content: renderNotification("Failed to load books page.", "danger"),
+      content: renderNotification(t("notification.failedToLoadData"), "danger"),
     });
     console.error("Failed to render books page:", error);
   }

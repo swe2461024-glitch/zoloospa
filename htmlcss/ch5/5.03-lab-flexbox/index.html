@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Монгол адууны үүлдэр омог, нас, зүсний танилцуулга">
+    <meta name="keywords" content="монгол адуу, үүлдэр омог, тахь, наадам, айраг">
+    <link rel="stylesheet" href="./css/style.css">
+    <!-- Дэлгэцийн өргөнөөс хамаарч нэмэлт загвар ачаална -->
+    <link rel="stylesheet" media="screen and (max-width:768px)" href="./css/mobile.css">
+    <link rel="stylesheet" media="screen and (min-width:1100px)" href="./css/widescreen.css">
+    <title>Монгол адуу — Flexbox</title>
+</head>
+<body id="home">
+    <!-- Үндсэн цэс -->
+    <nav id="navbar">
+        <h1 class="logo">
+            <span class="txt-color">&#x1F40E; Монгол</span> адуу
+        </h1>
+        <ul>
+            <li><a href="#home">Эхлэл</a></li>
+            <li><a href="#product">Үүлдэр, омог</a></li>
+            <li><a href="#about">Танилцуулга</a></li>
+            <li><a href="#contact">Холбоо барих</a></li>
+        </ul>
+    </nav>
+
+    <!-- Showcase — нүүр хэсэг -->
+    <header id="showcase">
+        <div class="showcase-content">
+            <h1 class="txt-large">Тал нутгийн хүлэг</h1>
+            <p class="lead">Монгол адууны үүлдэр омог, насны нэршил, зүс болон адуутай холбоотой өв соёлын тухай товч танилцуулга.</p>
+            <a href="#product" class="btn">Дэлгэрэнгүй</a>
+        </div>
+    </header>
+
+    <!-- Үүлдэр, омог (номын Product хэсэг) -->
+    <section id="product" class="bg-light py-1">
+        <div class="container">
+            <h2 class="txt-medium txt-center"><span class="txt-color">Үүлдэр,</span> омог</h2>
+            <div class="items">
+                <div class="item">
+                    <span class="icon">&#x1F40E;</span>
+                    <div>
+                        <h3>Галшар</h3>
+                        <p>Хэнтий аймгийн Галшар нутагт үржүүлж ирсэн, хурдаараа алдартай омог.</p>
+                    </div>
+                </div>
+                <div class="item">
+                    <span class="icon">&#x1F3D4;&#xFE0F;</span>
+                    <div>
+                        <h3>Дархад</h3>
+                        <p>Хөвсгөл аймгийн Дархадын хотгорын уулархаг, хүйтэн нутагт дассан омог.</p>
+                    </div>
+                </div>
+                <div class="item">
+                    <span class="icon">&#x1F3C7;</span>
+                    <div>
+                        <h3>Мянгад</h3>
+                        <p>Ховд аймгийн Мянгад нутгийн малчдын өсгөж үржүүлсэн омог.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Танилцуулга -->
+    <section id="about">
+        <div class="about-img"></div>
+        <div class="about-txt bg-dark p-2">
+            <h2 class="txt-medium"><span class="txt-color">Адууны</span> танилцуулга</h2>
+            <p>Монгол адуу жилийн дөрвөн улиралд бэлчээрээр идээшилдэг, тэсвэр хатуужил сайтай. Дээрх гурваас гадна Дарьганга (Сүхбаатар), Тэс (Завхан) зэрэг нутгийн омгууд бий.</p>
+            <h3>Насны нэршил</h3>
+            <ul class="list">
+                <li>Унага, даага — бага нас</li>
+                <li>Шүдлэн, хязаалан — шүд солигдох үе</li>
+                <li>Соёолон — соёо ургах үе</li>
+                <li>Их нас — бие гүйцсэн адуу</li>
+            </ul>
+        </div>
+    </section>
+    <!-- Өв соёл (номын Members хэсэг) -->
+    <section id="members" class="py-1">
+        <div class="container">
+            <h2 class="txt-medium txt-center"><span class="txt-color">Адуутай</span> холбоотой өв соёл</h2>
+        </div>
+        <div class="items">
+            <div><img src="./img/badge-naadam.svg" alt="Наадам"><p>Наадам</p></div>
+            <div><img src="./img/badge-airag.svg" alt="Айраг"><p>Айраг</p></div>
+            <div><img src="./img/badge-takhi.svg" alt="Тахь"><p>Тахь</p></div>
+        </div>
+    </section>
+
+    <!-- Холбоо барих -->
+    <section id="contact">
+        <div class="contact-form bg-color p-2">
+            <h2 class="txt-medium">Холбоо барих</h2>
+            <p>Доорх талбаруудыг бөглөж бидэнтэй холбогдоно уу.</p>
+            <form action="#">
+                <div class="form-group">
+                    <label for="name">Нэр</label>
+                    <input type="text" name="name" id="name" placeholder="Нэрээ бичнэ үү">
+                </div>
+                <div class="form-group">
+                    <label for="email">Цахим хаяг</label>
+                    <input type="text" name="email" id="email" placeholder="Цахим хаягаа бичнэ үү">
+                </div>
+                <div class="form-group">
+                    <label for="subject">Сэдэв</label>
+                    <input type="text" name="subject" id="subject" placeholder="Жишээ нь: адууны зүс">
+                </div>
+                <div class="form-group">
+                    <label for="message">Зурвас</label>
+                    <textarea name="message" id="message" placeholder="Зурвасаа бичнэ үү"></textarea>
+                </div>
+                <input type="submit" value="Илгээх" class="btn btn-dark">
+            </form>
+        </div>
+        <!-- Google Maps-ийн оронд CSS-ээр зурсан газрын зураг -->
+        <div class="map">
+            <div class="pin">
+                <span>&#x1F4CD;</span>
+                <strong>Хөдөө аж ахуйн их сургууль</strong>
+                <p>Г.Золбаяр<br>swe2461024@muls.edu.mn</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Хөл хэсэг -->
+    <footer id="main-footer" class="bg-dark txt-center py-1">
+        <div class="container">
+            <p>&copy; Хөдөө аж ахуйн их сургууль — Г.Золбаяр</p>
+        </div>
+    </footer>
+</body>
+</html>

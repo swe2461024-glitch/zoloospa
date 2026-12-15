@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="tenger" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff914d"/>
+      <stop offset="1" stop-color="#f5f1e8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#tenger)"/>
+  <circle cx="900" cy="230" r="70" fill="#fff3c4"/>
+  <path d="M0 480 Q200 330 420 450 T820 420 T1200 470 V800 H0Z" fill="#8a5a2b"/>
+  <path d="M0 560 Q300 440 600 550 T1200 520 V800 H0Z" fill="#1e7a52"/>
+  <path d="M0 660 Q400 580 800 650 T1200 640 V800 H0Z" fill="#2bac73"/>
+</svg>

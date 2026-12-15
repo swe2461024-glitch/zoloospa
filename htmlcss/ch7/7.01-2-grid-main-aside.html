@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7.1 Grid багана &mdash; үндсэн ба хажуугийн хэсэг</title>
+    <style>
+        body {font-family: "Segoe UI", Tahoma, Arial, sans-serif; background: #f5f1e8; color: #333; margin: 0; padding: 1.5rem; line-height: 1.5;}
+        main {
+            display: grid;
+            /* Үндсэн хэсэг хажуугийнхаас 2 дахин өргөн */
+            grid-template-columns: 2fr 1fr;
+            grid-gap: 1.5rem;
+        }
+        section {background: #fff; padding: 1rem 1.5rem; border-top: 5px solid #2bac73;}
+        aside {background: #fff; padding: 1rem 1.5rem; border-top: 5px solid #ff914d;}
+    </style>
+</head>
+<body>
+    <main>
+        <section>
+            <h3>&#x1F40E; Монгол адуу</h3>
+            <p>Монгол адуу бол нүүдэлчдийн амьдрал, соёлын салшгүй хэсэг юм. Адууг насаар нь унага, даага, шүдлэн, хязаалан, соёолон, их нас гэж нэрлэдэг бөгөөд зээрд, хээр, хар, хул, саарал, шарга зэрэг олон зүстэй.</p>
+        </section>
+        <aside>
+            <h3>Тахь</h3>
+            <p>Тахь бол зэрлэг адуу юм.</p>
+        </aside>
+    </main>
+</body>
+</html>

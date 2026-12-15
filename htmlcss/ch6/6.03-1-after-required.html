@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6.3 ::after &mdash; заавал бөглөх талбар</title>
+    <style>
+        body {font-family: "Segoe UI", Tahoma, Arial, sans-serif; background: #f5f1e8; color: #333; margin: 0; padding: 2rem; line-height: 1.5;}
+        form {background: #fff; border-left: 6px solid #2bac73; padding: 1.5rem; max-width: 420px;}
+        label {display: block; margin-top: 0.8rem; font-weight: bold;}
+        input {width: 100%; padding: 0.5rem; margin-top: 0.3rem; border: 1px solid #8a5a2b; box-sizing: border-box;}
+        /* Заавал бөглөх талбарын шошгоны ард од нэмнэ */
+        .zaaval::after {content: ' *'; color: #ff914d;}
+    </style>
+</head>
+<body>
+    <form>
+        <h2>&#x1F40E; Адуу бүртгэх</h2>
+        <label class="zaaval" for="ner">Адууны нэр</label>
+        <input type="text" id="ner">
+        <label class="zaaval" for="zus">Зүс</label>
+        <input type="text" id="zus" placeholder="жишээ нь: хээр">
+        <label for="temdeglel">Тэмдэглэл</label>
+        <input type="text" id="temdeglel">
+    </form>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Монгол адуу - position: sticky, z-index</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f5f1e8;
+        }
+
+        body {
+            height: 5000px;
+        }
+        #belcheer {
+            position: relative;
+            top: 150px;
+            left: 50px;
+            width: 200px;
+            height: 200px;
+            background: #2bac73;
+            /* сөрөг z-index: бусад элементийн ард байрлана */
+            z-index: -1;
+        }
+        #mori {
+            /* sticky: scroll хийхэд дээрээс 50px зайд хүрээд тэндээ наалдаж зогсоно */
+            position: sticky;
+            top: 50px;
+            left: 100px;
+            width: 50px;
+            height: 50px;
+            background: #ff914d;
+            font-size: 34px;
+            text-align: center;
+            line-height: 50px;
+            /* z-index их байх тусам наад талд гарна */
+            z-index: 2;
+        }
+    </style>
+</head>
+<body>
+    <p>Хуудсыг доош гүйлгээд үзээрэй: морь дээрээс 50px зайд хүрээд зогсоно.</p>
+    <div id="belcheer"></div>
+    <div id="mori">&#x1F40E;</div>
+</body>
+</html>

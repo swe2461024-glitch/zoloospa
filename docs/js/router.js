@@ -3,14 +3,9 @@ export function initRouter(routes) {
     const hash = window.location.hash || "#/overview";
     const page = routes[hash];
 
-    if (page) {
-      page();
-    } else {
-      const notFound = routes["#/404"];
-      if (notFound) {
-        notFound();
-      }
-    }
+    // Тохирох хуудас байвал зурна, байхгүй бол 404 хуудсыг зурна.
+    if (page) page();
+    else routes["#/404"]?.();
   }
 
   // Хуудас анх ачаалагдахад renderRoute() ажиллана

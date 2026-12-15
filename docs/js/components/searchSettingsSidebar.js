@@ -1,28 +1,26 @@
 import { escapeHtml } from "../fn/format.js";
 import { t } from "../i18n/i18n.js";
 
-export const nutritionGroups = [
+// Хайлтын үр дүнд харуулах хүснэгтийн төрлүүд. value нь horses.json доторх талбарын нэртэй таарна.
+export const settingGroups = [
   {
-    groupName: "sidebar.nutritions",
+    groupName: "sidebar.indicators",
     items: [
-      { value: "proximates", label: "sidebar.proximates", checked: true },
-      { value: "minerals", label: "sidebar.minerals", checked: true },
-      { value: "vitamins", label: "sidebar.vitamins", checked: true },
+      { value: "body_measurements", label: "sidebar.body_measurements", checked: true },
+      { value: "general_information", label: "sidebar.general_information", checked: true },
+      { value: "adaptation", label: "sidebar.adaptation", checked: true },
     ],
   },
   {
-    groupName: "sidebar.sampleInformations",
+    groupName: "sidebar.additionalInformation",
     items: [
-      { value: "collection_information", label: "sidebar.collection_information", checked: false },
-      { value: "edible_inedible_part", label: "sidebar.edible_inedible_part", checked: false },
-      { value: "pretreatment_conditions", label: "sidebar.pretreatment_conditions", checked: false },
       { value: "description", label: "sidebar.description", checked: false },
       { value: "images", label: "sidebar.images", checked: false },
     ],
   },
 ];
 
-function renderNutritionGroup(group) {
+function renderSettingGroup(group) {
   return `
     <li>
       <a class="app-toggle-sublist" href="#" role="button">
@@ -35,7 +33,7 @@ function renderNutritionGroup(group) {
             (item) => `
               <li>
                 <label class="app-sublist-item">
-                  <input type="checkbox" name="nutrition" value="${escapeHtml(item.value)}" ${item.checked ? "checked" : ""}>
+                  <input type="checkbox" name="category" value="${escapeHtml(item.value)}" ${item.checked ? "checked" : ""}>
                   <span>${escapeHtml(t(item.label))}</span>
                 </label>
               </li>
@@ -52,7 +50,7 @@ export function renderSearchSettings() {
     <p class="menu-label app-menu-label">🛠 ${t("sidebar.searchSettings")}:</p>
 
     <ul class="menu-list">
-      ${nutritionGroups.map(renderNutritionGroup).join("")}
+      ${settingGroups.map(renderSettingGroup).join("")}
     </ul>
   `;
 }

@@ -1,547 +1,292 @@
 import { escapeHtml } from "../fn/format.js";
 import { t, getLocalizedValue } from "../i18n/i18n.js";
 import {
-  getFoodCode,
-  getFoodName,
-  getEnergy,
-  getProtein,
-  getFat,
-  getCarbohydrate,
-  getCalcium,
-  getIron,
-  getPhosphorus,
-  getVitaminC,
-} from "../fn/nutrientGetters.js";
-import {
-  getNutrientRequirements,
-  getRequirementByAgeGender,
-  getRequirementAgeOptions,
-  getAgeLabel,
-  getAgeObject,
-} from "../services/nutrientRequirementService.js";
+  getFeedRequirements,
+  getRequirementByWeightWorkload,
+  getRequirementWeightOptions,
+  getWeightLabel,
+  getWeightObject,
+} from "../services/feedRequirementService.js";
 import { renderCalculationInfo } from "../components/calculationInfo.js";
 import { renderTable } from "../layouts/tableLayout.js";
+
+/* Тооцоолох үзүүлэлтүүд.
+   id    = HTML id болон data-* attribute-д ашиглах товч нэр
+   group = feeds.json / feedRequirements.json доторх бүлгийн нэр
+   key   = тухайн бүлэг доторх талбарын нэр (1 кг тэжээлд ногдох хэмжээ) */
+const MACROS = [
+  { id: "dm", group: "composition", key: "Dry matter (kg)" },
+  { id: "de", group: "composition", key: "Digestible energy (Mcal)" },
+  { id: "cp", group: "composition", key: "Crude protein (g)" },
+];
+const MINERALS = [
+  { id: "ca", group: "minerals", key: "Calcium (g)" },
+  { id: "p", group: "minerals", key: "Phosphorus (g)" },
+  { id: "mg", group: "minerals", key: "Magnesium (g)" },
+  { id: "k", group: "minerals", key: "Potassium (g)" },
+];
+const ALL = [...MACROS, ...MINERALS];
+const WORKLOADS = ["maintenance", "light", "moderate", "heavy"];
+const DEFAULT_AMOUNT = 1; // кг
+
+// Хэрэглэгчийн оруулсан хэмжээг (кг) тэжээл нэмэх/хасахад хадгалж үлдэнэ. code -> amount
+const amounts = new Map();
+
+function getValue(feed, nutrient) {
+  return Number(feed?.[nutrient.group]?.[nutrient.key] ?? 0);
+}
+function getAmount(code) {
+  return amounts.has(code) ? amounts.get(code) : DEFAULT_AMOUNT;
+}
 function formatPercent(intake, requirement) {
   if (!requirement || requirement <= 0) return "";
-  return `${((intake / requirement) * 100).toFixed(2)}%`;
+  return `${((intake / requirement) * 100).toFixed(1)}%`;
 }
-function findFoodByCode(nutritionData, code) {
-  return nutritionData.find((food) => food.food_code === code);
-}
-function collectTotals(container = document) {
-  const totals = {
-    amount: 0,
-    energy: 0,
-    protein: 0,
-    fat: 0,
-    carbohydrate: 0,
-    calcium: 0,
-    iron: 0,
-    phosphorus: 0,
-    vitaminC: 0,
-  };
-  container.querySelectorAll(".amount-input").forEach((input) => {
-    const amount = Number(input.value) || 0;
-    totals.amount += amount;
-    totals.energy += ((Number(input.dataset.energy) || 0) * amount) / 100;
-    totals.protein += ((Number(input.dataset.protein) || 0) * amount) / 100;
-    totals.fat += ((Number(input.dataset.fat) || 0) * amount) / 100;
-    totals.carbohydrate += ((Number(input.dataset.carbohydrate) || 0) * amount) / 100;
-    totals.calcium += ((Number(input.dataset.calcium) || 0) * amount) / 100;
-    totals.iron += ((Number(input.dataset.iron) || 0) * amount) / 100;
-    totals.phosphorus += ((Number(input.dataset.phosphorus) || 0) * amount) / 100;
-    totals.vitaminC += ((Number(input.dataset.vitaminc) || 0) * amount) / 100;
-  });
-  return totals;
-}
-function renderAgeOptions(ageOptions = [], selectedAge = "") {
+function removeButton(feed) {
   return `
-    <option value="" ${!selectedAge ? "selected" : ""} disabled>
-      ${t("form.age")}
-    </option>
-    ${ageOptions
+    <button type="button" class="button is-small is-danger is-light remove-row-btn" data-code="${escapeHtml(feed.code)}">
+      ×
+    </button>
+  `;
+}
+// Нэг үзүүлэлтийн багана: тэжээл бүрийн (1 кг-д ногдох хэмжээ × оруулсан кг)
+function nutrientColumn(nutrient) {
+  return {
+    label: t(`feed.${nutrient.key}`),
+    thClass: "has-text-right",
+    tdClass: "has-text-right",
+    render: (feed) => {
+      const value = getValue(feed, nutrient) * getAmount(feed.code);
+      return `<span id="${nutrient.id}-${escapeHtml(feed.code)}">${value.toFixed(2)}</span>`;
+    },
+  };
+}
+// Хүснэгтийн доод хэсэг: Нийт, Хэрэгцээ, Хэрэгцээний хувь
+function footerCells(nutrients, prefix) {
+  return nutrients.map((n) => `<td id="${prefix}-${n.id}" class="has-text-right"></td>`).join("");
+}
+function renderWeightOptions(weightOptions = [], selectedWeight = "") {
+  return `
+    <option value="" ${!selectedWeight ? "selected" : ""} disabled>${t("form.weight")}</option>
+    ${weightOptions
       .map(
-        (age) => `
-          <option value="${escapeHtml(age.value)}" ${selectedAge === age.value ? "selected" : ""}>
-            ${escapeHtml(getAgeLabel(age.label))}
+        (weight) => `
+          <option value="${escapeHtml(weight.value)}" ${selectedWeight === weight.value ? "selected" : ""}>
+            ${escapeHtml(getWeightLabel(weight.label))}
           </option>
         `,
       )
       .join("")}
   `;
 }
-function renderGenderOptions(selectedGender = "") {
+function renderWorkloadOptions(selectedWorkload = "") {
   return `
-    <option value="" ${!selectedGender ? "selected" : ""} disabled>
-      ${t("form.gender")}
-    </option>
-    <option value="male" ${selectedGender === "male" ? "selected" : ""}>
-      ${t("form.male")}
-    </option>
-    <option value="female" ${selectedGender === "female" ? "selected" : ""}>
-      ${t("form.female")}
-    </option>
+    <option value="" ${!selectedWorkload ? "selected" : ""} disabled>${t("form.workload")}</option>
+    ${WORKLOADS.map(
+      (workload) => `
+        <option value="${workload}" ${selectedWorkload === workload ? "selected" : ""}>
+          ${t(`form.${workload}`)}
+        </option>
+      `,
+    ).join("")}
   `;
 }
-function renderMacroRow(food) {
-  const code = getFoodCode(food);
-  const name = getFoodName(food);
-  const energy = getEnergy(food);
-  const protein = getProtein(food);
-  const fat = getFat(food);
-  const carbohydrate = getCarbohydrate(food);
-  const calcium = getCalcium(food);
-  const iron = getIron(food);
-  const phosphorus = getPhosphorus(food);
-  const vitaminC = getVitaminC(food);
-  return `
-    <tr>
-      <td>${escapeHtml(name)}</td>
-      <td>
-        <input
-          id="amount-${escapeHtml(code)}"
-          class="input is-small amount-input"
-          type="number"
-          min="0"
-          step="0.01"
-          value="100"
-          data-energy="${energy}"
-          data-protein="${protein}"
-          data-fat="${fat}"
-          data-carbohydrate="${carbohydrate}"
-          data-calcium="${calcium}"
-          data-iron="${iron}"
-          data-phosphorus="${phosphorus}"
-          data-vitaminc="${vitaminC}"
-        />
-      </td>
-      <td id="energy-${escapeHtml(code)}" class="has-text-right">${energy.toFixed(2)}</td>
-      <td id="protein-${escapeHtml(code)}" class="has-text-right">${protein.toFixed(2)}</td>
-      <td id="fat-${escapeHtml(code)}" class="has-text-right">${fat.toFixed(2)}</td>
-      <td id="carbohydrate-${escapeHtml(code)}" class="has-text-right">${carbohydrate.toFixed(2)}</td>
-      <td class="has-text-centered">
-        <button
-          type="button"
-          class="button is-small is-danger is-light remove-row-btn"
-          data-code="${escapeHtml(code)}"
-        >
-          ×
-        </button>
-      </td>
-    </tr>
-  `;
-}
-function renderMicroRow(food) {
-  const code = getFoodCode(food);
-  const name = getFoodName(food);
-  return `
-    <tr>
-      <td>${escapeHtml(name)}</td>
-      <td id="micro-amount-${escapeHtml(code)}" class="has-text-right">100.00</td>
-      <td id="calcium-${escapeHtml(code)}" class="has-text-right">${getCalcium(food).toFixed(2)}</td>
-      <td id="iron-${escapeHtml(code)}" class="has-text-right">${getIron(food).toFixed(2)}</td>
-      <td id="phosphorus-${escapeHtml(code)}" class="has-text-right">${getPhosphorus(food).toFixed(2)}</td>
-      <td id="vitaminc-${escapeHtml(code)}" class="has-text-right">${getVitaminC(food).toFixed(2)}</td>
-      <td class="has-text-centered">
-        <button
-          type="button"
-          class="button is-small is-danger is-light remove-row-btn"
-          data-code="${escapeHtml(code)}"
-        >
-          ×
-        </button>
-      </td>
-    </tr>
-  `;
-}
-function renderMacrosTable(selectedFoods = [], ageOptions = [], selectedAge = "", selectedGender = "") {
+// 1-р хүснэгт: хуурай бодис, энерги, уураг. Хэмжээ оруулах input болон жин/ачаалал сонгох select энд байна.
+function renderMacrosTable(selectedFeeds, weightOptions, selectedWeight, selectedWorkload) {
   return renderTable({
     title: t("calculation.macroTitle"),
-    rows: selectedFoods,
+    rows: selectedFeeds,
     columns: [
+      { label: t("table.feedName"), render: (feed) => escapeHtml(getLocalizedValue(feed.name)) },
       {
-        label: t("table.foodName"),
-        render: (food) => escapeHtml(getFoodName(food)),
-      },
-      {
-        label: `${t("calculation.amount")} (g)`,
-        render: (food) => {
-          const code = escapeHtml(getFoodCode(food));
+        label: `${t("calculation.amount")} (${t("calculation.kg")})`,
+        render: (feed) => {
+          const code = escapeHtml(feed.code);
+          const data = ALL.map((n) => `data-${n.id}="${getValue(feed, n)}"`).join(" ");
           return `
-            <input
-              id="amount-${code}"
-              class="input is-small amount-input"
-              type="number"
-              min="0"
-              step="0.01"
-              value="100"
-              data-energy="${getEnergy(food)}"
-              data-protein="${getProtein(food)}"
-              data-fat="${getFat(food)}"
-              data-carbohydrate="${getCarbohydrate(food)}"
-              data-calcium="${getCalcium(food)}"
-              data-iron="${getIron(food)}"
-              data-phosphorus="${getPhosphorus(food)}"
-              data-vitaminc="${getVitaminC(food)}"
-            />
+            <input id="amount-${code}" class="input is-small amount-input" type="number" min="0" step="0.1"
+              value="${getAmount(feed.code)}" data-code="${code}" ${data} />
           `;
         },
       },
-      {
-        label: t("nutrients.Energy (kcal)"),
-        thClass: "has-text-right",
-        tdClass: "has-text-right",
-        render: (food) => {
-          const code = escapeHtml(getFoodCode(food));
-          return `<span id="energy-${code}">${getEnergy(food).toFixed(2)}</span>`;
-        },
-      },
-      {
-        label: t("nutrients.Protein (g)"),
-        thClass: "has-text-right",
-        tdClass: "has-text-right",
-        render: (food) => {
-          const code = escapeHtml(getFoodCode(food));
-          return `<span id="protein-${code}">${getProtein(food).toFixed(2)}</span>`;
-        },
-      },
-      {
-        label: t("nutrients.Fat (g)"),
-        thClass: "has-text-right",
-        tdClass: "has-text-right",
-        render: (food) => {
-          const code = escapeHtml(getFoodCode(food));
-          return `<span id="fat-${code}">${getFat(food).toFixed(2)}</span>`;
-        },
-      },
-      {
-        label: t("nutrients.Carbohydrate (g)"),
-        thClass: "has-text-right",
-        tdClass: "has-text-right",
-        render: (food) => {
-          const code = escapeHtml(getFoodCode(food));
-          return `<span id="carbohydrate-${code}">${getCarbohydrate(food).toFixed(2)}</span>`;
-        },
-      },
-      {
-        label: "",
-        tdClass: "has-text-centered",
-        render: (food) => `
-          <button
-            type="button"
-            class="button is-small is-danger is-light remove-row-btn"
-            data-code="${escapeHtml(getFoodCode(food))}"
-          >
-            ×
-          </button>
-        `,
-      },
+      ...MACROS.map(nutrientColumn),
+      { label: "", tdClass: "has-text-centered", render: removeButton },
     ],
     footer: `
       <tr class="has-background-light has-text-weight-semibold">
         <td>${t("calculation.total")}</td>
-        <td id="total-amount" class="has-text-right">0.00</td>
-        <td id="total-energy" class="has-text-right">0.00</td>
-        <td id="total-protein" class="has-text-right">0.00</td>
-        <td id="total-fat" class="has-text-right">0.00</td>
-        <td id="total-carbohydrate" class="has-text-right">0.00</td>
+        <td id="total-amount" class="has-text-right"></td>
+        ${footerCells(MACROS, "total")}
         <td></td>
       </tr>
       <tr class="has-text-weight-semibold">
         <td>
           <div class="select is-small is-fullwidth">
-            <select id="requirement-age">
-              ${renderAgeOptions(ageOptions, selectedAge)}
-            </select>
+            <select id="requirement-weight">${renderWeightOptions(weightOptions, selectedWeight)}</select>
           </div>
         </td>
         <td>
           <div class="select is-small is-fullwidth">
-            <select id="requirement-gender">
-              ${renderGenderOptions(selectedGender)}
-            </select>
+            <select id="requirement-workload">${renderWorkloadOptions(selectedWorkload)}</select>
           </div>
         </td>
-        <td id="req-energy" class="has-text-right"></td>
-        <td id="req-protein" class="has-text-right"></td>
-        <td id="req-fat" class="has-text-right"></td>
-        <td id="req-carbohydrate" class="has-text-right"></td>
+        ${footerCells(MACROS, "req")}
         <td></td>
       </tr>
       <tr>
-        <td colspan="2" class="has-text-centered has-text-weight-semibold">
-          ${t("calculation.percentRequirement")}
-        </td>
-        <td id="percent-energy" class="has-text-right"></td>
-        <td id="percent-protein" class="has-text-right"></td>
-        <td id="percent-fat" class="has-text-right"></td>
-        <td id="percent-carbohydrate" class="has-text-right"></td>
+        <td colspan="2" class="has-text-centered has-text-weight-semibold">${t("calculation.percentRequirement")}</td>
+        ${footerCells(MACROS, "percent")}
         <td></td>
       </tr>
     `,
   });
 }
-function renderMicrosTable(selectedFoods = []) {
+// 2-р хүснэгт: эрдэс бодис (Ca, P, Mg, K)
+function renderMineralsTable(selectedFeeds) {
   return renderTable({
     title: t("calculation.microTitle"),
-    rows: selectedFoods,
+    rows: selectedFeeds,
     columns: [
+      { label: t("table.feedName"), render: (feed) => escapeHtml(getLocalizedValue(feed.name)) },
       {
-        label: t("table.foodName"),
-        render: (food) => escapeHtml(getFoodName(food)),
-      },
-      {
-        label: `${t("calculation.amount")} (g)`,
+        label: `${t("calculation.amount")} (${t("calculation.kg")})`,
         tdClass: "has-text-right",
-        render: (food) => {
-          const code = escapeHtml(getFoodCode(food));
-          return `<span id="micro-amount-${code}">100.00</span>`;
-        },
+        render: (feed) => `<span id="micro-amount-${escapeHtml(feed.code)}">${getAmount(feed.code).toFixed(2)}</span>`,
       },
-      {
-        label: t("nutrients.Calcium (mg)"),
-        thClass: "has-text-right",
-        tdClass: "has-text-right",
-        render: (food) => {
-          const code = escapeHtml(getFoodCode(food));
-          return `<span id="calcium-${code}">${getCalcium(food).toFixed(2)}</span>`;
-        },
-      },
-      {
-        label: t("nutrients.Iron (mg)"),
-        thClass: "has-text-right",
-        tdClass: "has-text-right",
-        render: (food) => {
-          const code = escapeHtml(getFoodCode(food));
-          return `<span id="iron-${code}">${getIron(food).toFixed(2)}</span>`;
-        },
-      },
-      {
-        label: t("nutrients.Phosphorus (mg)"),
-        thClass: "has-text-right",
-        tdClass: "has-text-right",
-        render: (food) => {
-          const code = escapeHtml(getFoodCode(food));
-          return `<span id="phosphorus-${code}">${getPhosphorus(food).toFixed(2)}</span>`;
-        },
-      },
-      {
-        label: t("nutrients.Vitamin C (mg)"),
-        thClass: "has-text-right",
-        tdClass: "has-text-right",
-        render: (food) => {
-          const code = escapeHtml(getFoodCode(food));
-          return `<span id="vitaminc-${code}">${getVitaminC(food).toFixed(2)}</span>`;
-        },
-      },
-      {
-        label: "",
-        tdClass: "has-text-centered",
-        render: (food) => `
-          <button
-            type="button"
-            class="button is-small is-danger is-light remove-row-btn"
-            data-code="${escapeHtml(getFoodCode(food))}"
-          >
-            ×
-          </button>
-        `,
-      },
+      ...MINERALS.map(nutrientColumn),
+      { label: "", tdClass: "has-text-centered", render: removeButton },
     ],
     footer: `
       <tr class="has-background-light has-text-weight-semibold">
         <td>${t("calculation.total")}</td>
-        <td id="micro-total-amount" class="has-text-right">0.00</td>
-        <td id="total-calcium" class="has-text-right">0.00</td>
-        <td id="total-iron" class="has-text-right">0.00</td>
-        <td id="total-phosphorus" class="has-text-right">0.00</td>
-        <td id="total-vitamin-c" class="has-text-right">0.00</td>
+        <td id="micro-total-amount" class="has-text-right"></td>
+        ${footerCells(MINERALS, "total")}
         <td></td>
       </tr>
       <tr class="has-text-weight-semibold">
-        <td id="selected-age-micro"></td>
-        <td id="selected-gender-micro"></td>
-        <td id="req-calcium" class="has-text-right"></td>
-        <td id="req-iron" class="has-text-right"></td>
-        <td id="req-phosphorus" class="has-text-right"></td>
-        <td id="req-vitamin-c" class="has-text-right"></td>
+        <td id="selected-weight-micro"></td>
+        <td id="selected-workload-micro"></td>
+        ${footerCells(MINERALS, "req")}
         <td></td>
       </tr>
       <tr>
-        <td colspan="2" class="has-text-centered has-text-weight-semibold">
-          ${t("calculation.percentRequirement")}
-        </td>
-        <td id="percent-calcium" class="has-text-right"></td>
-        <td id="percent-iron" class="has-text-right"></td>
-        <td id="percent-phosphorus" class="has-text-right"></td>
-        <td id="percent-vitamin-c" class="has-text-right"></td>
+        <td colspan="2" class="has-text-centered has-text-weight-semibold">${t("calculation.percentRequirement")}</td>
+        ${footerCells(MINERALS, "percent")}
         <td></td>
       </tr>
     `,
   });
 }
-export function renderCalculationTable(selectedFoods = [], ageOptions = [], selectedAge = "", selectedGender = "") {
-  if (!selectedFoods.length) return renderCalculationInfo();
+export function renderCalculationTable(selectedFeeds = [], weightOptions = [], selectedWeight = "", selectedWorkload = "") {
+  if (!selectedFeeds.length) return renderCalculationInfo();
   return `
     <div id="calculationTableWrap" class="mt-4">
-      ${renderMacrosTable(selectedFoods, ageOptions, selectedAge, selectedGender)}
-      ${renderMicrosTable(selectedFoods)}
+      ${renderMacrosTable(selectedFeeds, weightOptions, selectedWeight, selectedWorkload)}
+      ${renderMineralsTable(selectedFeeds)}
     </div>
   `;
 }
-function updateRowValues(code) {
-  const input = document.getElementById(`amount-${code}`);
-  if (!input) return;
+// Бүх мөрийн (1 кг-д ногдох хэмжээ × кг)-ийг нэмж нийлбэрийг гаргана.
+function collectTotals(container = document) {
+  const totals = { amount: 0 };
+  ALL.forEach((n) => (totals[n.id] = 0));
+  container.querySelectorAll(".amount-input").forEach((input) => {
+    const amount = Number(input.value) || 0;
+    totals.amount += amount;
+    ALL.forEach((n) => {
+      totals[n.id] += (Number(input.dataset[n.id]) || 0) * amount;
+    });
+  });
+  return totals;
+}
+// Хэмжээ өөрчлөгдөхөд тухайн мөрийн утгуудыг шинэчилнэ.
+function updateRowValues(input) {
+  const code = input.dataset.code;
   const amount = Number(input.value) || 0;
-  const energy = ((Number(input.dataset.energy) || 0) * amount) / 100;
-  const protein = ((Number(input.dataset.protein) || 0) * amount) / 100;
-  const fat = ((Number(input.dataset.fat) || 0) * amount) / 100;
-  const carbohydrate = ((Number(input.dataset.carbohydrate) || 0) * amount) / 100;
-  const calcium = ((Number(input.dataset.calcium) || 0) * amount) / 100;
-  const iron = ((Number(input.dataset.iron) || 0) * amount) / 100;
-  const phosphorus = ((Number(input.dataset.phosphorus) || 0) * amount) / 100;
-  const vitaminC = ((Number(input.dataset.vitaminc) || 0) * amount) / 100;
-  document.getElementById(`energy-${code}`)?.replaceChildren(energy.toFixed(2));
-  document.getElementById(`protein-${code}`)?.replaceChildren(protein.toFixed(2));
-  document.getElementById(`fat-${code}`)?.replaceChildren(fat.toFixed(2));
-  document.getElementById(`carbohydrate-${code}`)?.replaceChildren(carbohydrate.toFixed(2));
+  ALL.forEach((n) => {
+    const value = (Number(input.dataset[n.id]) || 0) * amount;
+    document.getElementById(`${n.id}-${code}`)?.replaceChildren(value.toFixed(2));
+  });
   document.getElementById(`micro-amount-${code}`)?.replaceChildren(amount.toFixed(2));
-  document.getElementById(`calcium-${code}`)?.replaceChildren(calcium.toFixed(2));
-  document.getElementById(`iron-${code}`)?.replaceChildren(iron.toFixed(2));
-  document.getElementById(`phosphorus-${code}`)?.replaceChildren(phosphorus.toFixed(2));
-  document.getElementById(`vitaminc-${code}`)?.replaceChildren(vitaminC.toFixed(2));
+}
+function setText(container, selector, value) {
+  const el = container.querySelector(selector);
+  if (el) el.textContent = value;
 }
 export function updateTotals(container = document) {
   const totals = collectTotals(container);
-  const setText = (selector, value) => {
-    const el = container.querySelector(selector);
-    if (el) el.textContent = value;
-  };
-  setText("#total-amount", totals.amount.toFixed(2));
-  setText("#total-energy", totals.energy.toFixed(2));
-  setText("#total-protein", totals.protein.toFixed(2));
-  setText("#total-fat", totals.fat.toFixed(2));
-  setText("#total-carbohydrate", totals.carbohydrate.toFixed(2));
-  setText("#micro-total-amount", totals.amount.toFixed(2));
-  setText("#total-calcium", totals.calcium.toFixed(2));
-  setText("#total-iron", totals.iron.toFixed(2));
-  setText("#total-phosphorus", totals.phosphorus.toFixed(2));
-  setText("#total-vitamin-c", totals.vitaminC.toFixed(2));
+  setText(container, "#total-amount", totals.amount.toFixed(2));
+  setText(container, "#micro-total-amount", totals.amount.toFixed(2));
+  ALL.forEach((n) => setText(container, `#total-${n.id}`, totals[n.id].toFixed(2)));
 }
-function getGenderLabel(gender) {
-  if (gender === "male") return t("form.male");
-  if (gender === "female") return t("form.female");
-  return "";
-}
+// Сонгосон жин, ачааллын хоногийн хэрэгцээ болон түүний хэдэн хувийг хангаж буйг харуулна.
 export async function updateRequirementSummary(container = document) {
-  const age = container.querySelector("#requirement-age")?.value || "";
-  const gender = container.querySelector("#requirement-gender")?.value || "";
+  const weight = container.querySelector("#requirement-weight")?.value || "";
+  const workload = container.querySelector("#requirement-workload")?.value || "";
   const totals = collectTotals(container);
-  const setText = (selector, value) => {
-    const el = container.querySelector(selector);
-    if (el) el.textContent = value;
-  };
-  const clearRequirementFields = () => {
-    [
-      "#selected-age-micro",
-      "#selected-gender-micro",
-      "#req-energy",
-      "#req-protein",
-      "#req-fat",
-      "#req-carbohydrate",
-      "#req-calcium",
-      "#req-iron",
-      "#req-phosphorus",
-      "#req-vitamin-c",
-      "#percent-energy",
-      "#percent-protein",
-      "#percent-fat",
-      "#percent-carbohydrate",
-      "#percent-calcium",
-      "#percent-iron",
-      "#percent-phosphorus",
-      "#percent-vitamin-c",
-    ].forEach((selector) => setText(selector, ""));
-  };
-  if (!age || !gender) {
-    clearRequirementFields();
+  if (!weight || !workload) {
+    setText(container, "#selected-weight-micro", "");
+    setText(container, "#selected-workload-micro", "");
+    ALL.forEach((n) => {
+      setText(container, `#req-${n.id}`, "");
+      setText(container, `#percent-${n.id}`, "");
+    });
     return;
   }
-  const requirement = await getRequirementByAgeGender(age, gender);
-  const reqEnergy = Number(requirement?.proximates?.["Energy (kcal)"] ?? 0);
-  const reqProtein = Number(requirement?.proximates?.["Protein (g)"] ?? 0);
-  const reqFat = Number(requirement?.proximates?.["Fat (g)"] ?? 0);
-  const reqCarbohydrate = Number(requirement?.proximates?.["Carbohydrate (g)"] ?? 0);
-  const reqCalcium = Number(requirement?.minerals?.["Calcium (mg)"] ?? 0);
-  const reqIron = Number(requirement?.minerals?.["Iron (mg)"] ?? 0);
-  const reqPhosphorus = Number(requirement?.minerals?.["Phosphorus (mg)"] ?? 0);
-  const reqVitaminC = Number(requirement?.vitamins?.["Vitamin C (mg)"] ?? 0);
-  const ageObject = await getAgeObject(age);
-  setText("#selected-age-micro", typeof ageObject === "object" ? getLocalizedValue(ageObject) : ageObject);
-  setText("#selected-gender-micro", getGenderLabel(gender));
-  setText("#req-energy", reqEnergy.toFixed(2));
-  setText("#req-protein", reqProtein.toFixed(2));
-  setText("#req-fat", reqFat.toFixed(2));
-  setText("#req-carbohydrate", reqCarbohydrate.toFixed(2));
-  setText("#req-calcium", reqCalcium.toFixed(2));
-  setText("#req-iron", reqIron.toFixed(2));
-  setText("#req-phosphorus", reqPhosphorus.toFixed(2));
-  setText("#req-vitamin-c", reqVitaminC.toFixed(2));
-  setText("#percent-energy", formatPercent(totals.energy, reqEnergy));
-  setText("#percent-protein", formatPercent(totals.protein, reqProtein));
-  setText("#percent-fat", formatPercent(totals.fat, reqFat));
-  setText("#percent-carbohydrate", formatPercent(totals.carbohydrate, reqCarbohydrate));
-  setText("#percent-calcium", formatPercent(totals.calcium, reqCalcium));
-  setText("#percent-iron", formatPercent(totals.iron, reqIron));
-  setText("#percent-phosphorus", formatPercent(totals.phosphorus, reqPhosphorus));
-  setText("#percent-vitamin-c", formatPercent(totals.vitaminC, reqVitaminC));
+  const requirement = await getRequirementByWeightWorkload(weight, workload);
+  setText(container, "#selected-weight-micro", getLocalizedValue(await getWeightObject(weight)));
+  setText(container, "#selected-workload-micro", t(`form.${workload}`));
+  ALL.forEach((n) => {
+    const required = getValue(requirement, n);
+    setText(container, `#req-${n.id}`, required.toFixed(2));
+    setText(container, `#percent-${n.id}`, formatPercent(totals[n.id], required));
+  });
 }
 function bindRequirementEvents(container) {
-  container.querySelector("#requirement-age")?.addEventListener("change", async () => {
-    await updateRequirementSummary(container);
-  });
-  container.querySelector("#requirement-gender")?.addEventListener("change", async () => {
-    await updateRequirementSummary(container);
+  ["#requirement-weight", "#requirement-workload"].forEach((selector) => {
+    container.querySelector(selector)?.addEventListener("change", async () => {
+      await updateRequirementSummary(container);
+    });
   });
 }
 function bindAmountEvents(container) {
   container.querySelectorAll(".amount-input").forEach((input) => {
     input.addEventListener("input", async () => {
-      const code = input.id.replace("amount-", "");
-      updateRowValues(code);
+      amounts.set(input.dataset.code, Number(input.value) || 0);
+      updateRowValues(input);
       updateTotals(container);
       await updateRequirementSummary(container);
     });
   });
 }
-function bindRemoveEvents(container, nutritionData) {
+function bindRemoveEvents(container, feedData) {
   container.querySelectorAll(".remove-row-btn").forEach((button) => {
     button.addEventListener("click", async () => {
       const code = button.dataset.code;
-      const checkbox = document.querySelector(`input[name="foodcode"][value="${code}"]`);
+      const checkbox = document.querySelector(`input[name="itemcode"][value="${code}"]`);
       if (checkbox) checkbox.checked = false;
-      await refreshCalculationTable(nutritionData);
+      await refreshCalculationTable(feedData);
     });
   });
 }
-export async function refreshCalculationTable(nutritionData) {
-  const checkedCodes = [...document.querySelectorAll('input[name="foodcode"]:checked')].map((el) => el.value);
-  const selectedFoods = checkedCodes.map((code) => findFoodByCode(nutritionData, code)).filter(Boolean);
+// Sidebar-т сонгогдсон тэжээлүүдээр хүснэгтийг дахин зурна.
+export async function refreshCalculationTable(feedData) {
+  const checkedCodes = [...document.querySelectorAll('input[name="itemcode"]:checked')].map((el) => el.value);
+  const selectedFeeds = checkedCodes.map((code) => feedData.find((feed) => feed.code === code)).filter(Boolean);
   const resultBox = document.getElementById("resultCalculatedTbl");
   if (!resultBox) return;
-  const currentAge = resultBox.querySelector("#requirement-age")?.value || "";
-  const currentGender = resultBox.querySelector("#requirement-gender")?.value || "";
-  const infoHtml = renderCalculationInfo();
-  const ageOptions = await getRequirementAgeOptions();
-  resultBox.innerHTML = selectedFoods.length
-    ? renderCalculationTable(selectedFoods, ageOptions, currentAge, currentGender)
-    : renderCalculationInfo();
+  // Сонголтоос хасагдсан тэжээлийн хадгалсан хэмжээг арилгана.
+  [...amounts.keys()].filter((code) => !checkedCodes.includes(code)).forEach((code) => amounts.delete(code));
+  const currentWeight = resultBox.querySelector("#requirement-weight")?.value || "";
+  const currentWorkload = resultBox.querySelector("#requirement-workload")?.value || "";
+  const weightOptions = await getRequirementWeightOptions();
+  resultBox.innerHTML = renderCalculationTable(selectedFeeds, weightOptions, currentWeight, currentWorkload);
   bindAmountEvents(resultBox);
-  bindRemoveEvents(resultBox, nutritionData);
+  bindRemoveEvents(resultBox, feedData);
   bindRequirementEvents(resultBox);
   updateTotals(resultBox);
   await updateRequirementSummary(resultBox);
 }
-export async function preloadNutrientRequirements() {
-  await getNutrientRequirements();
+export async function preloadFeedRequirements() {
+  await getFeedRequirements();
 }

@@ -8,7 +8,7 @@ export function renderNavbar() {
         <div class="container">
           <div class="navbar-brand">
             <a class="navbar-item has-text-weight-bold is-uppercase app-logo" href="#/overview">
-              <figure class="image"><img src="./img/icon/icon.png" alt="logo" /></figure>
+              <span class="icon is-medium has-text-primary"><i class="fas fa-horse-head fa-2x"></i></span>
               <p><span class="is-hidden-mobile">${t("nav.brandSpan")}</span> ${t("nav.brand")}</p>
             </a>
             <a class="navbar-burger" role="button" aria-expanded="false" data-target="topNavbar">
@@ -35,7 +35,7 @@ export function renderNavbar() {
               </a>
               <a class="navbar-item" href="#/calculation">
                 <span class="icon has-text-link">
-                  <i class="fas fa-calculator"></i>
+                  <i class="fas fa-wheat-awn"></i>
                 </span>
                 <span>${t("nav.calculation")}</span>
               </a>

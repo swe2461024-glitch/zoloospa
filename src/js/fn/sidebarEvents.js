@@ -45,7 +45,7 @@ export function bindSidebar() {
   });
 }
 
-// Sidebar дээрх sublist-ийг toggle хийх функц. components/searchFoodGroupListSidebar.js, components/searchSettingsSidebar.js-д ашиглав.
+// Sidebar дээрх sublist-ийг toggle хийх функц. components/searchGroupListSidebar.js, components/searchSettingsSidebar.js-д ашиглав.
 export function bindMenuListToggle() {
   document.querySelectorAll(".app-toggle-sublist").forEach((toggle) => {
     toggle.addEventListener("click", (event) => {

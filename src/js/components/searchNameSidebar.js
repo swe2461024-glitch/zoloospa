@@ -1,15 +1,15 @@
 import { t } from "../i18n/i18n.js";
 //  Үг бичиж хайх
-export function renderSearchFoodName() {
+export function renderSearchName() {
   return `    
     <!-- Үг бичиж хайх -->
-    <p class="menu-label app-menu-label">🔍︎ ${t("sidebar.searchByFoodName")}:</p>
+    <p class="menu-label app-menu-label">🔍︎ ${t("sidebar.searchByName")}:</p>
 
     <div class="field">
       <p class="control has-icons-left">
-        <input class="input is-primary" type="text" placeholder="${t("sidebar.foodName")}" id="searchTxt"/>
+        <input class="input is-primary" type="text" placeholder="${t("sidebar.horseName")}" id="searchTxt"/>
         <span class="icon is-small is-left">
-          <i class="fa-solid fa-bowl-rice"></i>
+          <i class="fa-solid fa-horse"></i>
         </span>
       </p>
     </div>

@@ -1,6 +1,6 @@
 import { escapeHtml } from "../fn/format.js";
 import { getLocalizedValue, t } from "../i18n/i18n.js";
-// Аймгийн мэдээлэл болон food list харуулах modal
+// Аймгийн мэдээлэл болон адууны жагсаалт харуулах modal
 export function renderInfoModal() {
   return `
     <div class="modal" id="infoModal">
@@ -28,19 +28,19 @@ export function renderInfoModal() {
           <div class="buttons">
             <button
               class="button is-link is-small"
-              id="clearFoodsBtn"
+              id="clearHorsesBtn"
               type="button">
               ${t("modal.clear")}
             </button>
             <button
               class="button is-link is-small"
-              id="selectAllFoodsBtn"
+              id="selectAllHorsesBtn"
               type="button">
               ${t("modal.selectAll")}
             </button>
             <button
               class="button is-primary is-small"
-              id="searchSelectedFoodsBtn"
+              id="searchSelectedHorsesBtn"
               type="button">
               ${t("modal.search")}
             </button>
@@ -55,23 +55,23 @@ export function renderInfoModal() {
     </div>
   `;
 }
-// Modal дотор food list-ийг checkbox хэлбэрээр гаргах
-export function renderModalFoodList(foods) {
+// Modal дотор адууны жагсаалтыг checkbox хэлбэрээр гаргах
+export function renderModalHorseList(horses) {
   return `
     <div class="content">
-      ${foods
-        .map((food) => {
-          const safeFoodCode = escapeHtml(food.food_code);
-          const safeFoodName = escapeHtml(getLocalizedValue(food.food_name));
+      ${horses
+        .map((horse) => {
+          const safeCode = escapeHtml(horse.code);
+          const safeName = escapeHtml(getLocalizedValue(horse.name));
           return `
             <label class="checkbox is-block mb-2 app-sublist-item">
               <input
                 type="checkbox"
-                class="overview-food-checkbox"
-                value="${safeFoodCode}"
-                data-foodname="${safeFoodName}"
+                class="overview-horse-checkbox"
+                value="${safeCode}"
+                data-name="${safeName}"
               />
-              <span>${safeFoodName}</span>
+              <span>${safeName}</span>
             </label>
           `;
         })
@@ -79,9 +79,9 @@ export function renderModalFoodList(foods) {
     </div>
   `;
 }
-// [ЗАСВАР] updateSelectedCount нь bindModalEvents дотор бичигдсэн байсан тул openModal-оос дуудахад ReferenceError гардаг байсан. Module түвшинд гаргав.
+// Сонгогдсон checkbox-ийн тоог шинэчилнэ
 function updateSelectedCount() {
-  const count = document.querySelectorAll(".overview-food-checkbox:checked").length;
+  const count = document.querySelectorAll(".overview-horse-checkbox:checked").length;
   const el = document.getElementById("selectedCount");
   if (el) {
     el.textContent = `${count} ${t("modal.selected")}`;
@@ -116,43 +116,42 @@ export function bindModalEvents() {
   const bg = modal.querySelector(".modal-background");
   const deleteBtn = modal.querySelector(".delete");
   const closeBtn = modal.querySelector(".modal-close-btn");
-  const selectAllBtn = modal.querySelector("#selectAllFoodsBtn");
-  const searchSelectedBtn = modal.querySelector("#searchSelectedFoodsBtn");
-  const clearBtn = modal.querySelector("#clearFoodsBtn");
-  const countEl = modal.querySelector("#selectedCount");
+  const selectAllBtn = modal.querySelector("#selectAllHorsesBtn");
+  const searchSelectedBtn = modal.querySelector("#searchSelectedHorsesBtn");
+  const clearBtn = modal.querySelector("#clearHorsesBtn");
   bg?.addEventListener("click", closeModal);
   deleteBtn?.addEventListener("click", closeModal);
   closeBtn?.addEventListener("click", closeModal);
   // checkbox өөрчлөгдөх үед count update
   modal.addEventListener("change", (e) => {
-    if (!e.target.classList.contains("overview-food-checkbox")) return;
+    if (!e.target.classList.contains("overview-horse-checkbox")) return;
     updateSelectedCount();
   });
   // Clear all checkboxes
   clearBtn?.addEventListener("click", () => {
-    document.querySelectorAll(".overview-food-checkbox").forEach((checkbox) => {
+    document.querySelectorAll(".overview-horse-checkbox").forEach((checkbox) => {
       checkbox.checked = false;
     });
     updateSelectedCount();
   });
   // Select all checkboxes
   selectAllBtn?.addEventListener("click", () => {
-    document.querySelectorAll(".overview-food-checkbox").forEach((checkbox) => {
+    document.querySelectorAll(".overview-horse-checkbox").forEach((checkbox) => {
       checkbox.checked = true;
     });
     updateSelectedCount();
   });
-  // Search selected foods
+  // Сонгосон адуунуудыг Хайлт хуудсанд дамжуулна
   searchSelectedBtn?.addEventListener("click", () => {
-    const checkedFoods = Array.from(document.querySelectorAll(".overview-food-checkbox:checked")).map((input) => ({
-      food_code: input.value,
-      food_name: input.dataset.foodname,
+    const checkedHorses = Array.from(document.querySelectorAll(".overview-horse-checkbox:checked")).map((input) => ({
+      code: input.value,
+      name: input.dataset.name,
     }));
-    if (!checkedFoods.length) {
-      alert("Please select at least one food.");
+    if (!checkedHorses.length) {
+      alert(t("notification.selectAtLeastOneHorse"));
       return;
     }
-    sessionStorage.setItem("pendingSelectedFoods", JSON.stringify(checkedFoods));
+    sessionStorage.setItem("pendingSelectedHorses", JSON.stringify(checkedHorses));
     closeModal();
     window.location.hash = "#/search";
   });

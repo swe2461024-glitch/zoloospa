@@ -3,110 +3,99 @@ export const translations = {
     nav: {
       overview: "Тойм",
       search: "Хайлт",
-      calculation: "Тооцоолуур",
-      books: "Ном",
+      calculation: "Тэжээлийн тооцоолуур",
+      books: "Гарын авлага",
       contact: "Холбоо барих",
       language: "EN",
-      brandSpan: "Монголын",
-      brand: "хүнсний найрлагын мэдээллийн сан",
+      brandSpan: "Монгол",
+      brand: "адууны мэдээллийн сан",
       theme: "Загвар",
       themeLight: "Цайвар",
       themeDark: "Харанхуй",
       themeAuto: "Автомат"
     },
     overview: {
-      title: "Мэдээллийн сангийн танилцуулга",
-      welcome: "Тойм хуудсанд тавтай морил."
+      title: "Монгол адууны мэдээллийн сангийн танилцуулга"
     },
-    searchPage: {
-      title: "Хүнс хайх"
+    search: {
+      title: "Адуу хайх"
     },
     sidebar: {
-      searchByFoodName: "Хүнсний нэрээр хайх",
-      foodName: "Хүнсний нэр",
+      searchByName: "Нэрээр хайх",
+      horseName: "Үүлдэр, омгийн нэр",
       searchButton: "Хайх",
       searchSettings: "Хайх тохиргоо",
-      nutritions: "Шим тэжээл",
-      proximates: "Илчлэг, үндсэн шимт бодис",
-      minerals: "Эрдэс бодис",
-      vitamins: "Амин дэм",
-      sampleInformations: "Дээжийн мэдээлэл",
-      collection_information: "Цуглуулсан мэдээлэл",
-      edible_inedible_part: "Идэх идэхгүй хэсэг",
-      pretreatment_conditions: "Боловсруулалт",
+      indicators: "Үзүүлэлт",
+      body_measurements: "Биеийн хэмжээ",
+      general_information: "Ерөнхий мэдээлэл",
+      adaptation: "Дасан зохицол, маллагаа",
+      additionalInformation: "Нэмэлт мэдээлэл",
       description: "Тайлбар",
       images: "Зураг",
-      searchByFoodGroups: "Хүнсний бүлгээр хайх"
+      searchByGroups: "Бүлгээр хайх",
+      selectFeeds: "Тэжээл сонгох"
     },
     table: {
-      foodName: "Хүнсний нэр",
-      foodGroup: "Хүнсний бүлэг",
+      horseName: "Нэр",
+      horseGroup: "Бүлэг",
+      feedName: "Тэжээл",
       scientificName: "Шинжлэх ухааны нэр",
-      nativeName: "Монгол нэр",
       province: "Аймаг",
       description: "Тайлбар",
       images: "Зураг",
       numberOfImages: "Зургийн тоо",
-      "Collection area": "Дээж авсан газар",
-      "Collection date": "Огноо",
-      "Basis of sample selection": "Сонгосон үндэслэл",
-      "Additional collection information": "Нэмэлт мэдээлэл",
-      "Weight of whole part (g/1 piece)": "Бүтэн хэсгийн жин (г/1ш)",
-      "Weight of edible part (g/1 piece)": "Идэх хэсгийн жин (г/1ш)",
-      "Inedible part (discarded part)": "Идэхгүй хэсэг",
-      "Weight of inedible part (g/1 piece)": "Идэхгүй хэсгийн жин (г/1ш)",
-      "Cooking (processing) method": "Боловсруулах арга",
-      "Other cooking (processing) conditions": "Бусад боловсруулах нөхцөл",
-      "Reference for condition setting": "Нөхцөл тогтоосон үндэслэл"
+      "Height at withers (cm)": "Сэрвээний өндөр (см)",
+      "Body length (cm)": "Биеийн ташуу урт (см)",
+      "Chest girth (cm)": "Цээжний бүслүүр (см)",
+      "Cannon bone girth (cm)": "Шилбэний бүслүүр (см)",
+      "Live weight (kg)": "Амьдын жин (кг)",
+      "Origin": "Гарал, тархсан нутаг",
+      "Main use": "Ашиглалт",
+      "Common coat colours": "Зонхилох зүс",
+      "Natural zone": "Байгалийн бүс",
+      "Keeping": "Маллагаа",
+      "Notable traits": "Онцлог"
     },
-    nutrients: {
-      "Energy (kcal)": "Илчлэг (ккал)",
-      "Water (g)": "Ус (г)",
-      "Protein (g)": "Уураг (г)",
-      "Fat (g)": "Өөх тос (г)",
-      "Ash (g)": "Үнс (г)",
-      "Carbohydrate (g)": "Нүүрс ус (г)",
-      "Calcium (mg)": "Кальци (мг)",
-      "Iron (mg)": "Төмөр (мг)",
-      "Phosphorus (mg)": "Фосфор (мг)",
-      "Potassium (mg)": "Кали (мг)",
-      "Sodium (mg)": "Натри (мг)",
-      "Vitamin A (μg)": "А витамин (μг)",
-      "Thiamin (mg)": "Тиамин (мг)",
-      "Riboflavin (mg)": "Рибофлавин (мг)",
-      "Vitamin C (mg)": "С витамин (мг)",
-      "Refuse (%)": "Хаягдал (%)"
+    feed: {
+      "Dry matter (kg)": "Хуурай бодис (кг)",
+      "Digestible energy (Mcal)": "Шингэх энерги (Мкал)",
+      "Crude protein (g)": "Түүхий уураг (г)",
+      "Calcium (g)": "Кальци (г)",
+      "Phosphorus (g)": "Фосфор (г)",
+      "Magnesium (g)": "Магни (г)",
+      "Potassium (g)": "Кали (г)"
     },
     notification: {
       noMatchFound: "Илэрц олдсонгүй.",
-      selectAtLeastOneCategory: "Ядаж нэг шим тэжээлийн ангилал сонгоно уу.",
-      enterFoodName: "Хүнсний нэр оруулна уу",
+      selectAtLeastOneCategory: "Ядаж нэг үзүүлэлтийн ангилал сонгоно уу.",
+      selectAtLeastOneHorse: "Ядаж нэг адуу сонгоно уу.",
+      enterHorseName: "Үүлдэр, омгийн нэр оруулна уу.",
       loadingData: "Өгөгдөл ачаалж байна...",
-      failedToLoadNutritionData: "Хүнсний найрлагын өгөгдөл ачаалахад алдаа гарлаа.",
-      noFoodData: "Энэ аймагт хоолны мэдээлэл олдсонгүй."
+      failedToLoadData: "Өгөгдөл ачаалахад алдаа гарлаа.",
+      noHorseData: "Энэ аймагт бүртгэгдсэн адууны мэдээлэл олдсонгүй."
     },
     books: {
-      title: "Ном",
+      title: "Гарын авлага",
       view: "Үзэх"
     },
-    search: {
-      title: "Хүнс хайх"
-    },
     calculation: {
-      title: "Хүнсний тооцоолол",
-      macroTitle: "Хүнсээр авах илчлэг ба үндсэн шимт бодис",
-      microTitle: "Хүнсээр авах амин дэм ба эрдэс бодис",
+      title: "Адууны тэжээлийн тооцоолуур",
+      macroTitle: "Хоногийн тэжээлээр авах хуурай бодис, энерги, уураг",
+      microTitle: "Хоногийн тэжээлээр авах эрдэс бодис",
       amount: "Хэмжээ",
+      kg: "кг",
       total: "Нийт",
-      percentRequirement: "Хоногт авах хэрэгцээний хувь",
-      selectedAmount: "<strong>Сонгосон хэмжээнд үндэслэсэн шим тэжээлийн агууламж (г)</strong><br> Жагсаалтаас хүнсний бүтээгдэхүүн сонгож, хэрэглэх хэмжээг (граммаар) оруулна. Хүснэгт нь сонгосон хэмжээнд үндэслэн илчлэг, үндсэн шимт бодис, амин дэм болон эрдэс бодисын хэмжээг тооцоолон харуулна. Үүнд:<br><br> <strong>Илчлэгийн тооцоо (ккал)</strong><br> <code>Илчлэг = (Уураг × 4) + (Өөх тос × 9) + (Нүүрс ус × 4)</code><br> Илчлэгийг уураг, өөх тос, нүүрс усны стандарт хөрвүүлэх коэффициентоор тооцоолно.",
-      dailyRequirement: "<strong>Хоногт авах хэрэгцээний хэдэн хувь вэ?</strong><br> Хүснэгтийн доод хэсгээс Нас болон Хүйс-ийг сонгосноор илчлэг, үндсэн шимт бодис, амин дэм болон эрдэс бодисын хоногт авах зөвлөмж хэмжээг тооцоолж, сонгосон хүнс тухайн хэрэгцээний хэдэн хувийг хангаж байгааг харуулна. Энэхүү тооцоолол нь дараах эх сурвалжид үндэслэнэ:<br><br><a  href='https://legalinfo.mn/mn/detail/12552#:~:text=2017%20%D0%BE%D0%BD%D1%8B%202%20%D0%B4%D1%83%D0%B3%D0%B0%D0%B0%D1%80%20%D1%81%D0%B0%D1%80%D1%8B%D0%BD%2023-%D0%BD%D1%8B%20%D3%A9%D0%B4%D3%A9%D1%80%20%D0%94%D1%83%D0%B3%D0%B0%D0%B0%D1%80,%D0%B1%D0%BE%D0%B4%D0%B8%D1%81%2C%20%D0%B0%D0%BC%D0%B8%D0%BD%D0%B4%D1%8D%D0%BC%2C%2  target='_blank' rel='noopener noreferrer'> Эрүүл мэндийн сайдын 2017 оны А/74 дүгээр </a> тушаалын хавсралтад заасан хоногийн хэрэгцээт шимт бодисын зөвлөмж хэмжээг ашигласан."
+      percentRequirement: "Хоногийн хэрэгцээний хувь",
+      selectedAmount: "<strong>Сонгосон хэмжээнд үндэслэсэн тэжээллэг чанар (кг)</strong><br> Зүүн талын жагсаалтаас тэжээл сонгож, адуунд хоногт өгөх хэмжээг килограммаар оруулна. Хүснэгт нь сонгосон хэмжээнд ногдох хуурай бодис, шингэх энерги, түүхий уураг болон эрдэс бодисыг тооцоолон харуулна. Үүнд:<br><br> <code>Авах хэмжээ = 1 кг тэжээлд агуулагдах хэмжээ × Өгөх хэмжээ (кг)</code><br> Найрлагын утгууд нь тэжээлийн байгалийн чийгтэй үеийн ойролцоо жишиг үзүүлэлт болно.",
+      dailyRequirement: "<strong>Хоногийн хэрэгцээний хэдэн хувь вэ?</strong><br> Хүснэгтийн доод хэсгээс адууны <em>Амьдын жин</em> болон <em>Ажлын ачаалал</em>-ыг сонгосноор хоногийн хэрэгцээг тооцоолж, сонгосон тэжээлийн жор тухайн хэрэгцээний хэдэн хувийг хангаж байгааг харуулна. Хэрэгцээг NRC (2007) <em>Nutrient Requirements of Horses</em> номын 1 кг амьдын жинд ногдох коэффициентоор тооцсон. Жишээ нь амь тэжээх түвшинд:<br><br> <code>Шингэх энерги (Мкал) = 0.0333 × Амьдын жин (кг)</code><br> <code>Түүхий уураг (г) = 1.26 × Амьдын жин (кг)</code>"
     },
     form: {
-      age: "Нас",
-      gender: "Хүйс",
-      male: "Эрэгтэй",
-      female: "Эмэгтэй"
+      weight: "Амьдын жин",
+      workload: "Ажлын ачаалал",
+      maintenance: "Амь тэжээх (ажилгүй)",
+      light: "Хөнгөн ажил",
+      moderate: "Дунд зэргийн ажил",
+      heavy: "Хүнд ажил"
     },
     modal: {
       clear: "Арилгах",
@@ -117,159 +106,155 @@ export const translations = {
       province: "аймаг",
       informationWillAppear: "Мэдээлэл энд харагдана."
     },
+    contact: {
+      title: "Холбоо барих",
+      intro: "Сайтын талаарх санал хүсэлт, өгөгдлийн засвар, нэмэлт мэдээллийг доорх хаягаар илгээнэ үү."
+    },
+    notFound: {
+      title: "Хуудас олдсонгүй",
+      text: "Таны хайсан хуудас олдсонгүй."
+    },
     footer: {
-      teamMembers: "Хамтрагч байгууллагууд",
-      coreMembers: "Төслийн баг",
-      projectInvestigators: "Төслийн удирдагч: Б.Энхжаргал, Б.Эркигүл",
-      researchers: "Судлаачид: Б.Буянчимэг, Т.Уламбаяр",
-      others: "Бусад гишүүд: З.Цэрэнханд, Д.Хандсүрэн",
-      softwareDeveloper: "Программ хөгжүүлэгч: Д.Оргил",
+      links: "Холбоос",
+      about: "Сайтын тухай",
+      aboutText: "Монгол адууны үүлдэр, омог, тахь болон тэжээлийн лавлах мэдээлэл",
+      softwareDeveloper: "Программ хөгжүүлэгч: Г.Золбаяр",
       contactInformation: "Холбоо барих",
       university: "Хөдөө аж ахуйн их сургууль",
       address: "Зайсан, Хан-Уул дүүрэг, Улаанбаатар 17024, Монгол Улс",
-      phone: "Утас",
       email: "И-мэйл",
-      afaci: "Азийн хүнс, ХАА-н хамтын ажиллагааны санаачилга",
       muls: "Хөдөө Аж Ахуйн Их Сургууль",
-      rda: "БНСУ-ын Хөдөөгийн хөгжлийн газар",
-      mfali: "Хүнс, Хөдөө Аж Ахуй, Хөнгөн Үйлдвэрийн Яам"
+      mofali: "Хүнс, Хөдөө Аж Ахуй, Хөнгөн Үйлдвэрийн Яам",
+      hustai: "Хустайн байгалийн цогцолборт газар"
     }
   },
   en: {
     nav: {
       overview: "Overview",
       search: "Search",
-      calculation: "Food Calculator",
-      books: "Books",
+      calculation: "Feed Calculator",
+      books: "Guides",
       contact: "Contact us",
       language: "MN",
       brandSpan: "Mongolian",
-      brand: "Food Composition Database",
+      brand: "Horse Database",
       theme: "Theme",
       themeLight: "Light",
       themeDark: "Dark",
       themeAuto: "Auto"
     },
     overview: {
-      title: "Food Composition Database Introduction",
-      welcome: "Welcome to the overview page."
+      title: "Mongolian Horse Database Introduction"
     },
-    searchPage: {
-      title: "Food search"
+    search: {
+      title: "Horse search"
     },
     sidebar: {
-      searchByFoodName: "Search by food name",
-      foodName: "Food name",
+      searchByName: "Search by name",
+      horseName: "Breed or strain name",
       searchButton: "Search",
       searchSettings: "Search settings",
-      nutritions: "Nutritions",
-      proximates: "Proximates",
-      minerals: "Minerals",
-      vitamins: "Vitamins",
-      sampleInformations: "Sample informations",
-      collection_information: "Collection Information",
-      edible_inedible_part: "Edible Inedible Part",
-      pretreatment_conditions: "Pretreatment Conditions",
+      indicators: "Indicators",
+      body_measurements: "Body measurements",
+      general_information: "General information",
+      adaptation: "Adaptation and keeping",
+      additionalInformation: "Additional information",
       description: "Description",
       images: "Images",
-      searchByFoodGroups: "Search by food groups"
+      searchByGroups: "Search by groups",
+      selectFeeds: "Select feeds"
     },
     table: {
-      foodName: "Food name",
-      foodGroup: "Food group",
+      horseName: "Name",
+      horseGroup: "Group",
+      feedName: "Feed",
       scientificName: "Scientific name",
-      nativeName: "Native name",
       province: "Province",
       description: "Description",
       images: "Images",
-      numberOfImages: "Number of Images",
-      "Collection area": "Collection area",
-      "Collection date": "Collection date",
-      "Basis of sample selection": "Basis of sample selection",
-      "Additional collection information": "Additional collection information",
-      "Weight of whole part (g/1 piece)": "Weight of whole part (g/1 piece)",
-      "Weight of edible part (g/1 piece)": "Weight of edible part (g/1 piece)",
-      "Inedible part (discarded part)": "Inedible part (discarded part)",
-      "Weight of inedible part (g/1 piece)": "Weight of inedible part (g/1 piece)",
-      "Cooking (processing) method": "Cooking (processing) method",
-      "Other cooking (processing) conditions": "Other cooking (processing) conditions",
-      "Reference for condition setting": "Reference for condition setting"
+      numberOfImages: "Number of images",
+      "Height at withers (cm)": "Height at withers (cm)",
+      "Body length (cm)": "Body length (cm)",
+      "Chest girth (cm)": "Chest girth (cm)",
+      "Cannon bone girth (cm)": "Cannon bone girth (cm)",
+      "Live weight (kg)": "Live weight (kg)",
+      "Origin": "Origin and range",
+      "Main use": "Main use",
+      "Common coat colours": "Common coat colours",
+      "Natural zone": "Natural zone",
+      "Keeping": "Keeping",
+      "Notable traits": "Notable traits"
     },
-    nutrients: {
-      "Energy (kcal)": "Energy (kcal)",
-      "Water (g)": "Water (g)",
-      "Protein (g)": "Protein (g)",
-      "Fat (g)": "Fat (g)",
-      "Ash (g)": "Ash (g)",
-      "Carbohydrate (g)": "Carbohydrate (g)",
-      "Calcium (mg)": "Calcium (mg)",
-      "Iron (mg)": "Iron (mg)",
-      "Phosphorus (mg)": "Phosphorus (mg)",
-      "Potassium (mg)": "Potassium (mg)",
-      "Sodium (mg)": "Sodium (mg)",
-      "Vitamin A (μg)": "Vitamin A (μg)",
-      "Thiamin (mg)": "Thiamin (mg)",
-      "Riboflavin (mg)": "Riboflavin (mg)",
-      "Vitamin C (mg)": "Vitamin C (mg)",
-      "Refuse (%)": "Refuse (%)"
+    feed: {
+      "Dry matter (kg)": "Dry matter (kg)",
+      "Digestible energy (Mcal)": "Digestible energy (Mcal)",
+      "Crude protein (g)": "Crude protein (g)",
+      "Calcium (g)": "Calcium (g)",
+      "Phosphorus (g)": "Phosphorus (g)",
+      "Magnesium (g)": "Magnesium (g)",
+      "Potassium (g)": "Potassium (g)"
     },
     notification: {
       noMatchFound: "No match found.",
-      selectAtLeastOneCategory: "Please select at least one nutrition category.",
-      enterFoodName: "Please enter a food name.",
+      selectAtLeastOneCategory: "Please select at least one indicator category.",
+      selectAtLeastOneHorse: "Please select at least one horse.",
+      enterHorseName: "Please enter a breed or strain name.",
       loadingData: "Loading data...",
-      failedToLoadNutritionData: "Failed to load nutrition data.",
-      noFoodData: "No food data found for this province.",
-      selectedAmount: "Selected amount"
+      failedToLoadData: "Failed to load data.",
+      noHorseData: "No horse records found for this province."
     },
     books: {
-      title: "Books",
+      title: "Guides",
       view: "View"
     },
-    search: {
-      title: "Food search"
-    },
     calculation: {
-      title: "Food calculation",
-      macroTitle: "Recommended Daily Energy and Macronutrient Intake from Food",
-      microTitle: "Recommended Daily Vitamin and Mineral Intake from Food",
+      title: "Horse feed calculator",
+      macroTitle: "Daily dry matter, energy and protein intake from feed",
+      microTitle: "Daily mineral intake from feed",
       amount: "Amount",
+      kg: "kg",
       total: "Total",
-      percentRequirement: "% of requirement",
-      selectedAmount: "<strong>Nutrient Intake Based on Selected Amount (g)</strong><br> Select food items from the list and enter the desired amount (in grams). The table will calculate the corresponding energy, macronutrients, and vitamins and minerals based on the selected amount. This includes:<br><br> <strong>Energy Calculation (kcal)</strong><br> <code>Energy = (Protein × 4) + (Fat × 9) + (Carbohydrate × 4)</code><br> Energy is calculated from protein, fat, and carbohydrates using standard conversion factors.",
-      dailyRequirement: "<strong>What Percentage of Daily Requirement?</strong><br> In the table footer, select Age and Gender to calculate the recommended daily intake of energy, macronutrients, and vitamins and minerals. This is based on:<br><br> The recommended daily intake values specified in the Appendix of Order No. A/74 (2017) issued by the Minister of Health."
+      percentRequirement: "% of daily requirement",
+      selectedAmount: "<strong>Nutrient intake based on the selected amount (kg)</strong><br> Select feeds from the list on the left and enter the daily amount in kilograms. The table calculates the dry matter, digestible energy, crude protein and minerals supplied by that amount:<br><br> <code>Intake = content per 1 kg of feed × amount fed (kg)</code><br> Composition values are approximate as-fed reference figures.",
+      dailyRequirement: "<strong>What percentage of the daily requirement?</strong><br> In the table footer, select the horse's <em>live weight</em> and <em>workload</em> to calculate its daily requirement and see what share of it the selected ration covers. Requirements are computed from the per-kilogram-body-weight coefficients of NRC (2007) <em>Nutrient Requirements of Horses</em>. For example, at maintenance:<br><br> <code>Digestible energy (Mcal) = 0.0333 × live weight (kg)</code><br> <code>Crude protein (g) = 1.26 × live weight (kg)</code>"
     },
     form: {
-      age: "Age",
-      gender: "Gender",
-      male: "Male",
-      female: "Female"
+      weight: "Live weight",
+      workload: "Workload",
+      maintenance: "Maintenance (no work)",
+      light: "Light work",
+      moderate: "Moderate work",
+      heavy: "Heavy work"
     },
     modal: {
       clear: "Clear",
       selectAll: "Select All",
       search: "Search",
       close: "Close",
-      selected: "Selected",
+      selected: "selected",
       province: "province",
       informationWillAppear: "Information will appear here."
     },
+    contact: {
+      title: "Contact us",
+      intro: "Please send feedback, data corrections and additional information to the address below."
+    },
+    notFound: {
+      title: "Page not found",
+      text: "The page you are looking for could not be found."
+    },
     footer: {
-      teamMembers: "Project team members",
-      coreMembers: "Project core members",
-      projectInvestigators: "Project investigators: Enkhjargal.B, Erkigul.B",
-      researchers: "Researchers: Buyanchimeg.B, Ulambayar.T",
-      others: "Others: Tserenkhand.Z, Khandsuren.D",
-      softwareDeveloper: "Software developer: Orgil.D",
+      links: "Links",
+      about: "About this site",
+      aboutText: "Reference information on Mongolian horse breeds and strains, the takhi, and horse feeds",
+      softwareDeveloper: "Software developer: Zolbayar.G",
       contactInformation: "Contact information",
       university: "Mongolian University of Life Sciences",
       address: "Zaisan, Khan-Uul district, Ulaanbaatar 17024, Mongolia",
-      phone: "Phone",
       email: "Email",
-      afaci: "Asian Food and Agriculture Cooperation Initiative",
       muls: "Mongolian University of Life Sciences",
-      rda: "Rural Development Administration",
-      mfali: "Ministry of Food, Agriculture, and Light Industry"
+      mofali: "Ministry of Food, Agriculture and Light Industry",
+      hustai: "Hustai National Park"
     }
   }
 };

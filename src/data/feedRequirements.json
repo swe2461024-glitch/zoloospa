@@ -1,0 +1,650 @@
+[
+  {
+    "weight": {
+      "en": "200 kg",
+      "mn": "200 кг"
+    },
+    "workload": "maintenance",
+    "composition": {
+      "Dry matter (kg)": 4.0,
+      "Digestible energy (Mcal)": 6.66,
+      "Crude protein (g)": 252
+    },
+    "minerals": {
+      "Calcium (g)": 8.0,
+      "Phosphorus (g)": 5.6,
+      "Magnesium (g)": 3.0,
+      "Potassium (g)": 10.0
+    }
+  },
+  {
+    "weight": {
+      "en": "200 kg",
+      "mn": "200 кг"
+    },
+    "workload": "light",
+    "composition": {
+      "Dry matter (kg)": 4.0,
+      "Digestible energy (Mcal)": 8.0,
+      "Crude protein (g)": 280
+    },
+    "minerals": {
+      "Calcium (g)": 12.0,
+      "Phosphorus (g)": 7.2,
+      "Magnesium (g)": 3.8,
+      "Potassium (g)": 11.4
+    }
+  },
+  {
+    "weight": {
+      "en": "200 kg",
+      "mn": "200 кг"
+    },
+    "workload": "moderate",
+    "composition": {
+      "Dry matter (kg)": 4.5,
+      "Digestible energy (Mcal)": 9.32,
+      "Crude protein (g)": 308
+    },
+    "minerals": {
+      "Calcium (g)": 14.0,
+      "Phosphorus (g)": 8.4,
+      "Magnesium (g)": 4.6,
+      "Potassium (g)": 12.8
+    }
+  },
+  {
+    "weight": {
+      "en": "200 kg",
+      "mn": "200 кг"
+    },
+    "workload": "heavy",
+    "composition": {
+      "Dry matter (kg)": 5.0,
+      "Digestible energy (Mcal)": 10.66,
+      "Crude protein (g)": 344
+    },
+    "minerals": {
+      "Calcium (g)": 16.0,
+      "Phosphorus (g)": 11.6,
+      "Magnesium (g)": 6.0,
+      "Potassium (g)": 15.6
+    }
+  },
+  {
+    "weight": {
+      "en": "250 kg",
+      "mn": "250 кг"
+    },
+    "workload": "maintenance",
+    "composition": {
+      "Dry matter (kg)": 5.0,
+      "Digestible energy (Mcal)": 8.33,
+      "Crude protein (g)": 315
+    },
+    "minerals": {
+      "Calcium (g)": 10.0,
+      "Phosphorus (g)": 7.0,
+      "Magnesium (g)": 3.8,
+      "Potassium (g)": 12.5
+    }
+  },
+  {
+    "weight": {
+      "en": "250 kg",
+      "mn": "250 кг"
+    },
+    "workload": "light",
+    "composition": {
+      "Dry matter (kg)": 5.0,
+      "Digestible energy (Mcal)": 10.0,
+      "Crude protein (g)": 350
+    },
+    "minerals": {
+      "Calcium (g)": 15.0,
+      "Phosphorus (g)": 9.0,
+      "Magnesium (g)": 4.8,
+      "Potassium (g)": 14.2
+    }
+  },
+  {
+    "weight": {
+      "en": "250 kg",
+      "mn": "250 кг"
+    },
+    "workload": "moderate",
+    "composition": {
+      "Dry matter (kg)": 5.62,
+      "Digestible energy (Mcal)": 11.65,
+      "Crude protein (g)": 385
+    },
+    "minerals": {
+      "Calcium (g)": 17.5,
+      "Phosphorus (g)": 10.5,
+      "Magnesium (g)": 5.8,
+      "Potassium (g)": 16.0
+    }
+  },
+  {
+    "weight": {
+      "en": "250 kg",
+      "mn": "250 кг"
+    },
+    "workload": "heavy",
+    "composition": {
+      "Dry matter (kg)": 6.25,
+      "Digestible energy (Mcal)": 13.32,
+      "Crude protein (g)": 430
+    },
+    "minerals": {
+      "Calcium (g)": 20.0,
+      "Phosphorus (g)": 14.5,
+      "Magnesium (g)": 7.5,
+      "Potassium (g)": 19.5
+    }
+  },
+  {
+    "weight": {
+      "en": "300 kg",
+      "mn": "300 кг"
+    },
+    "workload": "maintenance",
+    "composition": {
+      "Dry matter (kg)": 6.0,
+      "Digestible energy (Mcal)": 9.99,
+      "Crude protein (g)": 378
+    },
+    "minerals": {
+      "Calcium (g)": 12.0,
+      "Phosphorus (g)": 8.4,
+      "Magnesium (g)": 4.5,
+      "Potassium (g)": 15.0
+    }
+  },
+  {
+    "weight": {
+      "en": "300 kg",
+      "mn": "300 кг"
+    },
+    "workload": "light",
+    "composition": {
+      "Dry matter (kg)": 6.0,
+      "Digestible energy (Mcal)": 12.0,
+      "Crude protein (g)": 420
+    },
+    "minerals": {
+      "Calcium (g)": 18.0,
+      "Phosphorus (g)": 10.8,
+      "Magnesium (g)": 5.7,
+      "Potassium (g)": 17.1
+    }
+  },
+  {
+    "weight": {
+      "en": "300 kg",
+      "mn": "300 кг"
+    },
+    "workload": "moderate",
+    "composition": {
+      "Dry matter (kg)": 6.75,
+      "Digestible energy (Mcal)": 13.98,
+      "Crude protein (g)": 462
+    },
+    "minerals": {
+      "Calcium (g)": 21.0,
+      "Phosphorus (g)": 12.6,
+      "Magnesium (g)": 6.9,
+      "Potassium (g)": 19.2
+    }
+  },
+  {
+    "weight": {
+      "en": "300 kg",
+      "mn": "300 кг"
+    },
+    "workload": "heavy",
+    "composition": {
+      "Dry matter (kg)": 7.5,
+      "Digestible energy (Mcal)": 15.99,
+      "Crude protein (g)": 516
+    },
+    "minerals": {
+      "Calcium (g)": 24.0,
+      "Phosphorus (g)": 17.4,
+      "Magnesium (g)": 9.0,
+      "Potassium (g)": 23.4
+    }
+  },
+  {
+    "weight": {
+      "en": "350 kg",
+      "mn": "350 кг"
+    },
+    "workload": "maintenance",
+    "composition": {
+      "Dry matter (kg)": 7.0,
+      "Digestible energy (Mcal)": 11.66,
+      "Crude protein (g)": 441
+    },
+    "minerals": {
+      "Calcium (g)": 14.0,
+      "Phosphorus (g)": 9.8,
+      "Magnesium (g)": 5.2,
+      "Potassium (g)": 17.5
+    }
+  },
+  {
+    "weight": {
+      "en": "350 kg",
+      "mn": "350 кг"
+    },
+    "workload": "light",
+    "composition": {
+      "Dry matter (kg)": 7.0,
+      "Digestible energy (Mcal)": 14.0,
+      "Crude protein (g)": 490
+    },
+    "minerals": {
+      "Calcium (g)": 21.0,
+      "Phosphorus (g)": 12.6,
+      "Magnesium (g)": 6.6,
+      "Potassium (g)": 19.9
+    }
+  },
+  {
+    "weight": {
+      "en": "350 kg",
+      "mn": "350 кг"
+    },
+    "workload": "moderate",
+    "composition": {
+      "Dry matter (kg)": 7.88,
+      "Digestible energy (Mcal)": 16.31,
+      "Crude protein (g)": 539
+    },
+    "minerals": {
+      "Calcium (g)": 24.5,
+      "Phosphorus (g)": 14.7,
+      "Magnesium (g)": 8.1,
+      "Potassium (g)": 22.4
+    }
+  },
+  {
+    "weight": {
+      "en": "350 kg",
+      "mn": "350 кг"
+    },
+    "workload": "heavy",
+    "composition": {
+      "Dry matter (kg)": 8.75,
+      "Digestible energy (Mcal)": 18.66,
+      "Crude protein (g)": 602
+    },
+    "minerals": {
+      "Calcium (g)": 28.0,
+      "Phosphorus (g)": 20.3,
+      "Magnesium (g)": 10.5,
+      "Potassium (g)": 27.3
+    }
+  },
+  {
+    "weight": {
+      "en": "400 kg",
+      "mn": "400 кг"
+    },
+    "workload": "maintenance",
+    "composition": {
+      "Dry matter (kg)": 8.0,
+      "Digestible energy (Mcal)": 13.32,
+      "Crude protein (g)": 504
+    },
+    "minerals": {
+      "Calcium (g)": 16.0,
+      "Phosphorus (g)": 11.2,
+      "Magnesium (g)": 6.0,
+      "Potassium (g)": 20.0
+    }
+  },
+  {
+    "weight": {
+      "en": "400 kg",
+      "mn": "400 кг"
+    },
+    "workload": "light",
+    "composition": {
+      "Dry matter (kg)": 8.0,
+      "Digestible energy (Mcal)": 16.0,
+      "Crude protein (g)": 560
+    },
+    "minerals": {
+      "Calcium (g)": 24.0,
+      "Phosphorus (g)": 14.4,
+      "Magnesium (g)": 7.6,
+      "Potassium (g)": 22.8
+    }
+  },
+  {
+    "weight": {
+      "en": "400 kg",
+      "mn": "400 кг"
+    },
+    "workload": "moderate",
+    "composition": {
+      "Dry matter (kg)": 9.0,
+      "Digestible energy (Mcal)": 18.64,
+      "Crude protein (g)": 616
+    },
+    "minerals": {
+      "Calcium (g)": 28.0,
+      "Phosphorus (g)": 16.8,
+      "Magnesium (g)": 9.2,
+      "Potassium (g)": 25.6
+    }
+  },
+  {
+    "weight": {
+      "en": "400 kg",
+      "mn": "400 кг"
+    },
+    "workload": "heavy",
+    "composition": {
+      "Dry matter (kg)": 10.0,
+      "Digestible energy (Mcal)": 21.32,
+      "Crude protein (g)": 688
+    },
+    "minerals": {
+      "Calcium (g)": 32.0,
+      "Phosphorus (g)": 23.2,
+      "Magnesium (g)": 12.0,
+      "Potassium (g)": 31.2
+    }
+  },
+  {
+    "weight": {
+      "en": "450 kg",
+      "mn": "450 кг"
+    },
+    "workload": "maintenance",
+    "composition": {
+      "Dry matter (kg)": 9.0,
+      "Digestible energy (Mcal)": 14.99,
+      "Crude protein (g)": 567
+    },
+    "minerals": {
+      "Calcium (g)": 18.0,
+      "Phosphorus (g)": 12.6,
+      "Magnesium (g)": 6.8,
+      "Potassium (g)": 22.5
+    }
+  },
+  {
+    "weight": {
+      "en": "450 kg",
+      "mn": "450 кг"
+    },
+    "workload": "light",
+    "composition": {
+      "Dry matter (kg)": 9.0,
+      "Digestible energy (Mcal)": 18.0,
+      "Crude protein (g)": 630
+    },
+    "minerals": {
+      "Calcium (g)": 27.0,
+      "Phosphorus (g)": 16.2,
+      "Magnesium (g)": 8.5,
+      "Potassium (g)": 25.7
+    }
+  },
+  {
+    "weight": {
+      "en": "450 kg",
+      "mn": "450 кг"
+    },
+    "workload": "moderate",
+    "composition": {
+      "Dry matter (kg)": 10.12,
+      "Digestible energy (Mcal)": 20.97,
+      "Crude protein (g)": 693
+    },
+    "minerals": {
+      "Calcium (g)": 31.5,
+      "Phosphorus (g)": 18.9,
+      "Magnesium (g)": 10.3,
+      "Potassium (g)": 28.8
+    }
+  },
+  {
+    "weight": {
+      "en": "450 kg",
+      "mn": "450 кг"
+    },
+    "workload": "heavy",
+    "composition": {
+      "Dry matter (kg)": 11.25,
+      "Digestible energy (Mcal)": 23.98,
+      "Crude protein (g)": 774
+    },
+    "minerals": {
+      "Calcium (g)": 36.0,
+      "Phosphorus (g)": 26.1,
+      "Magnesium (g)": 13.5,
+      "Potassium (g)": 35.1
+    }
+  },
+  {
+    "weight": {
+      "en": "500 kg",
+      "mn": "500 кг"
+    },
+    "workload": "maintenance",
+    "composition": {
+      "Dry matter (kg)": 10.0,
+      "Digestible energy (Mcal)": 16.65,
+      "Crude protein (g)": 630
+    },
+    "minerals": {
+      "Calcium (g)": 20.0,
+      "Phosphorus (g)": 14.0,
+      "Magnesium (g)": 7.5,
+      "Potassium (g)": 25.0
+    }
+  },
+  {
+    "weight": {
+      "en": "500 kg",
+      "mn": "500 кг"
+    },
+    "workload": "light",
+    "composition": {
+      "Dry matter (kg)": 10.0,
+      "Digestible energy (Mcal)": 20.0,
+      "Crude protein (g)": 700
+    },
+    "minerals": {
+      "Calcium (g)": 30.0,
+      "Phosphorus (g)": 18.0,
+      "Magnesium (g)": 9.5,
+      "Potassium (g)": 28.5
+    }
+  },
+  {
+    "weight": {
+      "en": "500 kg",
+      "mn": "500 кг"
+    },
+    "workload": "moderate",
+    "composition": {
+      "Dry matter (kg)": 11.25,
+      "Digestible energy (Mcal)": 23.3,
+      "Crude protein (g)": 770
+    },
+    "minerals": {
+      "Calcium (g)": 35.0,
+      "Phosphorus (g)": 21.0,
+      "Magnesium (g)": 11.5,
+      "Potassium (g)": 32.0
+    }
+  },
+  {
+    "weight": {
+      "en": "500 kg",
+      "mn": "500 кг"
+    },
+    "workload": "heavy",
+    "composition": {
+      "Dry matter (kg)": 12.5,
+      "Digestible energy (Mcal)": 26.65,
+      "Crude protein (g)": 860
+    },
+    "minerals": {
+      "Calcium (g)": 40.0,
+      "Phosphorus (g)": 29.0,
+      "Magnesium (g)": 15.0,
+      "Potassium (g)": 39.0
+    }
+  },
+  {
+    "weight": {
+      "en": "550 kg",
+      "mn": "550 кг"
+    },
+    "workload": "maintenance",
+    "composition": {
+      "Dry matter (kg)": 11.0,
+      "Digestible energy (Mcal)": 18.32,
+      "Crude protein (g)": 693
+    },
+    "minerals": {
+      "Calcium (g)": 22.0,
+      "Phosphorus (g)": 15.4,
+      "Magnesium (g)": 8.2,
+      "Potassium (g)": 27.5
+    }
+  },
+  {
+    "weight": {
+      "en": "550 kg",
+      "mn": "550 кг"
+    },
+    "workload": "light",
+    "composition": {
+      "Dry matter (kg)": 11.0,
+      "Digestible energy (Mcal)": 22.0,
+      "Crude protein (g)": 770
+    },
+    "minerals": {
+      "Calcium (g)": 33.0,
+      "Phosphorus (g)": 19.8,
+      "Magnesium (g)": 10.4,
+      "Potassium (g)": 31.4
+    }
+  },
+  {
+    "weight": {
+      "en": "550 kg",
+      "mn": "550 кг"
+    },
+    "workload": "moderate",
+    "composition": {
+      "Dry matter (kg)": 12.38,
+      "Digestible energy (Mcal)": 25.63,
+      "Crude protein (g)": 847
+    },
+    "minerals": {
+      "Calcium (g)": 38.5,
+      "Phosphorus (g)": 23.1,
+      "Magnesium (g)": 12.7,
+      "Potassium (g)": 35.2
+    }
+  },
+  {
+    "weight": {
+      "en": "550 kg",
+      "mn": "550 кг"
+    },
+    "workload": "heavy",
+    "composition": {
+      "Dry matter (kg)": 13.75,
+      "Digestible energy (Mcal)": 29.32,
+      "Crude protein (g)": 946
+    },
+    "minerals": {
+      "Calcium (g)": 44.0,
+      "Phosphorus (g)": 31.9,
+      "Magnesium (g)": 16.5,
+      "Potassium (g)": 42.9
+    }
+  },
+  {
+    "weight": {
+      "en": "600 kg",
+      "mn": "600 кг"
+    },
+    "workload": "maintenance",
+    "composition": {
+      "Dry matter (kg)": 12.0,
+      "Digestible energy (Mcal)": 19.98,
+      "Crude protein (g)": 756
+    },
+    "minerals": {
+      "Calcium (g)": 24.0,
+      "Phosphorus (g)": 16.8,
+      "Magnesium (g)": 9.0,
+      "Potassium (g)": 30.0
+    }
+  },
+  {
+    "weight": {
+      "en": "600 kg",
+      "mn": "600 кг"
+    },
+    "workload": "light",
+    "composition": {
+      "Dry matter (kg)": 12.0,
+      "Digestible energy (Mcal)": 24.0,
+      "Crude protein (g)": 840
+    },
+    "minerals": {
+      "Calcium (g)": 36.0,
+      "Phosphorus (g)": 21.6,
+      "Magnesium (g)": 11.4,
+      "Potassium (g)": 34.2
+    }
+  },
+  {
+    "weight": {
+      "en": "600 kg",
+      "mn": "600 кг"
+    },
+    "workload": "moderate",
+    "composition": {
+      "Dry matter (kg)": 13.5,
+      "Digestible energy (Mcal)": 27.96,
+      "Crude protein (g)": 924
+    },
+    "minerals": {
+      "Calcium (g)": 42.0,
+      "Phosphorus (g)": 25.2,
+      "Magnesium (g)": 13.8,
+      "Potassium (g)": 38.4
+    }
+  },
+  {
+    "weight": {
+      "en": "600 kg",
+      "mn": "600 кг"
+    },
+    "workload": "heavy",
+    "composition": {
+      "Dry matter (kg)": 15.0,
+      "Digestible energy (Mcal)": 31.98,
+      "Crude protein (g)": 1032
+    },
+    "minerals": {
+      "Calcium (g)": 48.0,
+      "Phosphorus (g)": 34.8,
+      "Magnesium (g)": 18.0,
+      "Potassium (g)": 46.8
+    }
+  }
+]

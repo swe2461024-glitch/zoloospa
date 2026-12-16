@@ -344,3 +344,23 @@
     flex: none;
   }
 }
+
+// Харанхуй загварт: газрын зураг цайвар хэвээр тул түүний товч, холбоосыг уншигдахуйц байлгана
+:root[data-theme="dark"] .leaflet-container .leaflet-bar a {
+  color: #23262f;
+}
+
+:root[data-theme="dark"] .leaflet-container .leaflet-control-attribution a {
+  color: #0078a8;
+}
+
+// GPS / жишээ горимын шошгыг өнгөөр нь ялгана
+:root[data-theme="dark"] .bus-card .tag.is-success {
+  background: #2f9e44;
+  color: #ffffff;
+}
+
+:root[data-theme="dark"] .bus-card .tag.is-warning {
+  background: #ffd43b;
+  color: #23262f;
+}

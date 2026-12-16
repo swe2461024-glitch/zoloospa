@@ -10,7 +10,7 @@
         (function () {
             try {
                 var p = localStorage.getItem("theme");
-                if (p !== "light" && p !== "dark") p = "auto";
+                if (p !== "light" && p !== "dark") p = "dark";
                 var dark = p === "dark" || (p === "auto" && window.matchMedia("(prefers-color-scheme: dark)").matches);
                 var r = document.documentElement;
                 r.setAttribute("data-theme", dark ? "dark" : "light");

@@ -23103,6 +23103,24 @@ has-background-danger.is-hoverable:active {
     flex: none;
   }
 }
+:root[data-theme=dark] .leaflet-container .leaflet-bar a {
+  color: #23262f;
+}
+
+:root[data-theme=dark] .leaflet-container .leaflet-control-attribution a {
+  color: #0078a8;
+}
+
+:root[data-theme=dark] .bus-card .tag.is-success {
+  background: #2f9e44;
+  color: #ffffff;
+}
+
+:root[data-theme=dark] .bus-card .tag.is-warning {
+  background: #ffd43b;
+  color: #23262f;
+}
+
 .app-footer {
   position: relative;
   z-index: 10;
@@ -23168,6 +23186,247 @@ has-background-danger.is-hoverable:active {
 @media screen and (max-width: 480px) {
   .app-title {
     font-size: 1.45rem;
+  }
+}
+/* =========================================================
+   DARK PREMIUM UI — Mongolian Horse Database
+   Visual refresh only; existing application behavior remains.
+   ========================================================= */
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --green: #8bd5a8;
+  --border: #293344;
+  --sidebar-bg: #151d2b;
+  --page-bg: #0b1220;
+  --navbar-bg: #101827;
+  --text-main: #edf2f8;
+  --text-soft: #a4b0c2;
+  --active-bg: #1b3440;
+  --hover-bg: #202c3d;
+  --icon-btn-bg: #202c3d;
+  --icon-btn-color: #c0ccdc;
+  --subtitle-color: #9fb3c8;
+  --overlay: rgba(2, 6, 14, .82);
+  --shadow-color: rgba(0, 0, 0, .38);
+}
+
+:root[data-theme=dark] body {
+  background: radial-gradient(ellipse at 15% 0%, #17283a 0, #0b1220 48%, #080e19 100%);
+  color: var(--text-main);
+}
+
+:root[data-theme=dark] .app-sticky,
+:root[data-theme=dark] .navbar,
+:root[data-theme=dark] .navbar-menu,
+:root[data-theme=dark] .navbar-dropdown {
+  background: rgba(16, 24, 39, 0.94) !important;
+  color: var(--text-main);
+}
+
+:root[data-theme=dark] .app-sticky {
+  border-bottom: 1px solid rgba(139, 213, 168, 0.16);
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.24);
+  backdrop-filter: blur(16px);
+}
+
+:root[data-theme=dark] .navbar-item,
+:root[data-theme=dark] .navbar-link,
+:root[data-theme=dark] .navbar-brand .app-logo {
+  color: #dce6f2 !important;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+:root[data-theme=dark] .navbar-item:hover,
+:root[data-theme=dark] .navbar-link:hover {
+  background: #202e40 !important;
+  color: #9be2b5 !important;
+}
+
+:root[data-theme=dark] .app-logo .icon {
+  color: #8bd5a8 !important;
+}
+
+:root[data-theme=dark] .app-title,
+:root[data-theme=dark] h1,
+:root[data-theme=dark] h2,
+:root[data-theme=dark] h3,
+:root[data-theme=dark] h4 {
+  color: #f1f5fb;
+  letter-spacing: -0.025em;
+}
+
+:root[data-theme=dark] .app-line {
+  height: 3px;
+  width: 64px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #8bd5a8, #4e9d83);
+  margin: 0.8rem 0 1.5rem;
+}
+
+:root[data-theme=dark] .box,
+:root[data-theme=dark] .card,
+:root[data-theme=dark] .modal-card,
+:root[data-theme=dark] .dropdown-content,
+:root[data-theme=dark] .notification,
+:root[data-theme=dark] .table-container {
+  background: #151f2e;
+  color: var(--text-main);
+  border: 1px solid #29384b;
+  border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+}
+
+:root[data-theme=dark] .card-header,
+:root[data-theme=dark] .card-footer,
+:root[data-theme=dark] .modal-card-head,
+:root[data-theme=dark] .modal-card-foot {
+  background: #192638;
+  border-color: #29384b;
+  color: var(--text-main);
+}
+
+:root[data-theme=dark] .card-header-title,
+:root[data-theme=dark] label,
+:root[data-theme=dark] strong {
+  color: #e8eef7;
+}
+
+:root[data-theme=dark] p,
+:root[data-theme=dark] li,
+:root[data-theme=dark] .help {
+  color: #b4c0d0;
+}
+
+:root[data-theme=dark] .input,
+:root[data-theme=dark] .textarea,
+:root[data-theme=dark] .select select {
+  background: #0e1827;
+  border-color: #34445a;
+  color: #edf2f8;
+  border-radius: 9px;
+  box-shadow: none;
+}
+
+:root[data-theme=dark] .input::placeholder,
+:root[data-theme=dark] .textarea::placeholder {
+  color: #78889d;
+}
+
+:root[data-theme=dark] .input:focus,
+:root[data-theme=dark] .textarea:focus,
+:root[data-theme=dark] .select select:focus {
+  border-color: #8bd5a8;
+  box-shadow: 0 0 0 3px rgba(139, 213, 168, 0.13);
+}
+
+:root[data-theme=dark] .button.is-primary,
+:root[data-theme=dark] .button.is-success {
+  background: linear-gradient(135deg, #77c99a, #438e78);
+  border: 0;
+  color: #071710;
+  font-weight: 700;
+}
+
+:root[data-theme=dark] .button.is-primary:hover,
+:root[data-theme=dark] .button.is-success:hover {
+  filter: brightness(1.08);
+}
+
+:root[data-theme=dark] .button:not(.is-primary):not(.is-success) {
+  background: #202e40;
+  border-color: #35465c;
+  color: #dce6f2;
+}
+
+:root[data-theme=dark] .table {
+  background: transparent;
+  color: #dce6f2;
+}
+
+:root[data-theme=dark] .table th {
+  color: #9fe0b8;
+  background: #1b293a;
+}
+
+:root[data-theme=dark] .table td,
+:root[data-theme=dark] .table th {
+  border-color: #2b394c;
+}
+
+:root[data-theme=dark] .table.is-striped tbody tr:not(.is-selected):nth-child(even) {
+  background: #192536;
+}
+
+:root[data-theme=dark] a {
+  color: #91d9ad;
+}
+
+:root[data-theme=dark] a:hover {
+  color: #b5efc9;
+}
+
+:root[data-theme=dark] hr {
+  background: #29384b;
+}
+
+:root[data-theme=dark] .tag {
+  background: #26384a;
+  color: #bfe8cd;
+}
+
+:root[data-theme=dark] .app-footer {
+  background: #0d1624;
+  border-top: 1px solid #29384b;
+  color: #aab8ca;
+}
+
+:root[data-theme=dark] .app-footer a {
+  color: #9eddb5;
+}
+
+:root[data-theme=dark] .modal-background {
+  background: rgba(1, 6, 14, 0.78);
+}
+
+:root[data-theme=dark] .pagination-link,
+:root[data-theme=dark] .pagination-next,
+:root[data-theme=dark] .pagination-previous {
+  background: #172336;
+  border-color: #34445a;
+  color: #dce6f2;
+}
+
+:root[data-theme=dark] .menu-list a {
+  color: #c4cfdd;
+  border-radius: 8px;
+}
+
+:root[data-theme=dark] .menu-list a:hover,
+:root[data-theme=dark] .menu-list a.is-active {
+  background: #203747;
+  color: #a6e7bd;
+}
+
+:root[data-theme=dark] ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+:root[data-theme=dark] ::-webkit-scrollbar-track {
+  background: #0b1220;
+}
+
+:root[data-theme=dark] ::-webkit-scrollbar-thumb {
+  background: #34445a;
+  border-radius: 10px;
+}
+
+@media (max-width: 768px) {
+  :root[data-theme=dark] .navbar-menu {
+    border-top: 1px solid #29384b;
+  }
+  :root[data-theme=dark] .section {
+    padding: 1.5rem 1rem;
   }
 }
 

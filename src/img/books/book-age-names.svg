@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" font-family="Georgia, 'Times New Roman', serif">
-  <rect width="480" height="300" fill="#2bac73"/>
-  <rect x="14" y="14" width="452" height="272" fill="none" stroke="#ff914d" stroke-width="2"/>
-  <path d="M0 240 Q120 200 240 235 T480 220 V300 H0 Z" fill="#ff914d" opacity="0.35"/>
-  <text x="240" y="92" font-size="54" text-anchor="middle">&#x1F40E;</text>
-  <text x="240" y="150" font-size="30" font-weight="bold" fill="#ffffff" text-anchor="middle">Адууны нас,</text>
-  <text x="240" y="188" font-size="30" font-weight="bold" fill="#ffffff" text-anchor="middle">хүйсний нэршил</text>
-  <text x="240" y="262" font-size="16" fill="#ffffff" text-anchor="middle" opacity="0.9">Товч гарын авлага</text>
-</svg>

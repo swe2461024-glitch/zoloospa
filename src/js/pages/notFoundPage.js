@@ -9,7 +9,7 @@ export function renderNotFoundPage() {
     title: t("notFound.title"),
     content: `
       <p>${t("notFound.text")}</p>
-      <p><a class="custom-link" href="#/overview">${t("nav.overview")}</a></p>
+      <p><a class="custom-link" href="#/track">${t("nav.track")}</a></p>
     `,
   });
 }

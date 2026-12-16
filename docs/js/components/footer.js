@@ -9,16 +9,16 @@ export function mountFooter(root) {
               <h3 class="title is-5">${t("footer.links")}</h3>
               <ul>
                 <li>
-                  <i class="fas fa-university fa-fw" style="margin-right: 6px;"></i>
-                  <a class="custom-link" href="https://muls.edu.mn" target="_blank" rel="noopener noreferrer">${t("footer.muls")}</a>
+                  <i class="fas fa-location-dot fa-fw" style="margin-right: 6px;"></i>
+                  <a class="custom-link" href="#/track">${t("nav.track")}</a>
                 </li>
                 <li>
-                  <i class="fas fa-landmark fa-fw" style="margin-right: 6px;"></i>
-                  <a class="custom-link" href="https://www.mofa.gov.mn" target="_blank" rel="noopener noreferrer">${t("footer.mofali")}</a>
+                  <i class="fas fa-route fa-fw" style="margin-right: 6px;"></i>
+                  <a class="custom-link" href="#/routes">${t("nav.routes")}</a>
                 </li>
                 <li>
-                  <i class="fas fa-tree fa-fw" style="margin-right: 6px;"></i>
-                  <a class="custom-link" href="https://www.hustai.mn" target="_blank" rel="noopener noreferrer">${t("footer.hustai")}</a>
+                  <i class="fas fa-map fa-fw" style="margin-right: 6px;"></i>
+                  <a class="custom-link" href="https://www.openstreetmap.org/#map=14/47.4766/101.4605" target="_blank" rel="noopener noreferrer">${t("footer.osm")}</a>
                 </li>
               </ul>
             </div>
@@ -27,7 +27,7 @@ export function mountFooter(root) {
             <div class="content">
               <h3 class="title is-5">${t("footer.about")}</h3>
               <ul>
-                <li><i class="fas fa-horse fa-fw" style="margin-right: 6px;"></i> ${t("footer.aboutText")}</li>
+                <li><i class="fas fa-bus fa-fw" style="margin-right: 6px;"></i> ${t("footer.aboutText")}</li>
                 <li><i class="fas fa-laptop-code fa-fw" style="margin-right: 6px;"></i> ${t("footer.softwareDeveloper")}</li>
               </ul>
             </div>

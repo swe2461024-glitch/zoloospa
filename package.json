@@ -1,11 +1,12 @@
 {
-  "name": "creation",
+  "name": "tsetserleg-school-bus",
   "version": "1.0.0",
-  "description": "",
+  "description": "Цэцэрлэг хотын сургуулийн автобусыг GPS-ээр хянах SPA",
   "main": "index.js",
   "scripts": {
     "sass": "sass --watch src/scss/main.scss:src/css/main.css",
-    "generate:images": "node src/tools/generate-images-json.mjs"
+    "build:css": "sass src/scss/main.scss:src/css/main.css",
+    "start": "python3 -m http.server 8080 --directory src"
   },
   "keywords": [],
   "author": "",

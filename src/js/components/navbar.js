@@ -7,8 +7,8 @@ export function renderNavbar() {
       <nav class="navbar" role="navigation" aria-label="main navigation">
         <div class="container">
           <div class="navbar-brand">
-            <a class="navbar-item has-text-weight-bold is-uppercase app-logo" href="#/overview">
-              <span class="icon is-medium has-text-primary"><i class="fas fa-horse-head fa-2x"></i></span>
+            <a class="navbar-item has-text-weight-bold is-uppercase app-logo" href="#/track">
+              <span class="icon is-medium has-text-primary"><i class="fas fa-bus fa-2x"></i></span>
               <p><span class="is-hidden-mobile">${t("nav.brandSpan")}</span> ${t("nav.brand")}</p>
             </a>
             <a class="navbar-burger" role="button" aria-expanded="false" data-target="topNavbar">
@@ -21,31 +21,30 @@ export function renderNavbar() {
 
           <div class="navbar-menu has-text-weight-semibold has-text-centered" id="topNavbar">
             <div class="navbar-start app-top-navbar-right">
-              <a class="navbar-item" href="#/overview">
+              <a class="navbar-item" href="#/track">
+                <span class="icon has-text-primary">
+                  <i class="fas fa-location-dot"></i>
+                </span>
+                <span>${t("nav.track")}</span>
+              </a>
+              <a class="navbar-item" href="#/routes">
+                <span class="icon has-text-link">
+                  <i class="fas fa-route"></i>
+                </span>
+                <span>${t("nav.routes")}</span>
+              </a>
+              <a class="navbar-item" href="#/driver">
                 <span class="icon has-text-warning">
+                  <i class="fas fa-id-card"></i>
+                </span>
+                <span>${t("nav.driver")}</span>
+              </a>
+              <a class="navbar-item" href="#/guide">
+                <span class="icon has-text-info">
                   <i class="fas fa-circle-question"></i>
                 </span>
-                <span>${t("nav.overview")}</span>
+                <span>${t("nav.guide")}</span>
               </a>
-              <a class="navbar-item" href="#/search">
-                <span class="icon has-text-primary">
-                  <i class="fas fa-search"></i>
-                </span>
-                <span>${t("nav.search")}</span>
-              </a>
-              <a class="navbar-item" href="#/calculation">
-                <span class="icon has-text-link">
-                  <i class="fas fa-wheat-awn"></i>
-                </span>
-                <span>${t("nav.calculation")}</span>
-              </a>
-              <a class="navbar-item" href="#/books">
-                <span class="icon has-text-info">
-                  <i class="fas fa-book"></i>
-                </span>
-                <span>${t("nav.books")}</span>
-              </a>
-
               <a class="navbar-item" href="#/contact">
                 <span class="icon has-text-danger">
                   <i class="fas fa-address-card"></i>

@@ -1,7 +1,28 @@
-export const DATA_MODE = "local";
-export const LOCAL_HORSES_URL = "./data/horses.json";
-export const LOCAL_FEEDS_URL = "./data/feeds.json";
+// Чиглэл, буудал, автобусны өгөгдөл
+export const ROUTES_URL = "./data/routes.json";
 
-export const API_BASE_URL = "https://example.com/api";
-export const API_HORSES_URL = `${API_BASE_URL}/horses`;
-export const API_FEEDS_URL = `${API_BASE_URL}/feeds`;
+/* ЖИШЭЭ ГОРИМ (симуляци)
+   true  -> жолоочийн GPS ирээгүй автобусыг чиглэлийн дагуу симуляциар хөдөлгөж харуулна.
+   false -> зөвхөн жолоочийн утаснаас ирсэн бодит GPS байршлыг харуулна
+            (GPS ирээгүй бол "Холбогдоогүй" гэж гарна). */
+export const DEMO_MODE = true;
+
+/* БОДИТ ГОРИМ: Firebase Realtime Database-ийн хаяг.
+   Жолоочийн утас байршлаа энэ хаяг руу илгээж, эцэг эхийн утас эндээс шууд уншина.
+   Жишээ: "https://tsetserleg-bus-default-rtdb.firebaseio.com"
+   Хоосон орхивол байршил зөвхөн нэг төхөөрөмжийн (нэг хөтчийн) табуудын хооронд дамжина. */
+export const FIREBASE_DB_URL = "";
+
+/* Жолоочийн хуудасны PIN код.
+   АНХААР: энэ код хөтөч дээр ил харагдана — жинхэнэ хамгаалалт биш, зөвхөн
+   эцэг эх санамсаргүй "жолооч" болж байршил илгээхээс сэргийлнэ.
+   Бодит ашиглалтад Firebase Authentication болон Database Rules ашиглана. */
+export const DRIVER_PIN = "2025";
+
+// Хугацаа тооцоолох тогтмолууд
+export const AVG_SPEED = 6.1; // автобусны дундаж хурд, м/с (~22 км/ц)
+export const DWELL_SECONDS = 25; // буудал дээр зогсох хугацаа, сек
+export const TERMINAL_WAIT_SECONDS = 60; // эцсийн буудал дээр хүлээх хугацаа (симуляци)
+export const LIVE_TIMEOUT_MS = 60000; // GPS ийм хугацаанд ирэхгүй бол "тасарсан" гэж үзнэ
+export const ALERT_SECONDS = 180; // автобус ойртлоо гэж мэдэгдэх хугацаа (3 минут)
+export const OFF_ROUTE_METERS = 200; // чиглэлээс ийм зайд холдвол "чиглэлээс гарсан"

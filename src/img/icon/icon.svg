@@ -1,4 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#2bac73"/>
-  <text x="32" y="46" font-size="38" text-anchor="middle">&#x1F40E;</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#2bac73"/>
+  <!-- автобус -->
+  <rect x="112" y="120" width="288" height="250" rx="44" fill="#ffffff"/>
+  <rect x="144" y="160" width="224" height="96" rx="16" fill="#2bac73"/>
+  <rect x="251" y="160" width="10" height="96" fill="#ffffff"/>
+  <circle cx="168" cy="312" r="18" fill="#ff914d"/>
+  <circle cx="344" cy="312" r="18" fill="#ff914d"/>
+  <rect x="140" y="360" width="56" height="46" rx="14" fill="#23262f"/>
+  <rect x="316" y="360" width="56" height="46" rx="14" fill="#23262f"/>
+  <rect x="208" y="300" width="96" height="22" rx="8" fill="#2bac73" opacity="0.35"/>
 </svg>
